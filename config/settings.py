@@ -41,6 +41,9 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
+    "apps.core",
+    "apps.content",
+    "drf_yasg"
 ]
 
 MIDDLEWARE = [
@@ -133,3 +136,22 @@ MEDIA_ROOT = BASE_DIR / "media"
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+
+SWAGGER_SETTINGS = {
+    "SECURITY_DEFINITIONS": {
+        "Bearer": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header",
+            "description": "JWT Authentication. Format: **Bearer &lt;access_token&gt;**",
+        }
+    },
+    "SWAGGER_UI_REQUEST_HEADERS": [
+        {
+            "name": "Authorization",
+            "description": "JWT Token",
+            "value": "Bearer ",
+        },
+    ],
+}
