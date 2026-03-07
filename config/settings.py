@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "apps.core",
     "apps.users",
     'apps.news',
+    'drf_yasg',
     'rest_framework',
     "django_filters",
 ]
