@@ -26,7 +26,7 @@ class NewsListAPIView(APIView):
         category_id = request.query_params.get('category_id')
         service = NewsListService(request=request)
         news = service.get_news(category_id=category_id)
-        return Response(news,status=status.HTTP_200_OK)
+        return Response(news, status=status.HTTP_200_OK)
 
 class NewsDetailAPIView(APIView):
     @swagger_auto_schema(
@@ -37,7 +37,7 @@ class NewsDetailAPIView(APIView):
         pk = kwargs.get('pk')
         service = NewsDetailService(request=request)
         news_detail = service.get_news_detail(pk=pk)
-        return Response(news_detail,status=status.HTTP_200_OK)
+        return Response(news_detail, status=status.HTTP_200_OK)
 
 
 
