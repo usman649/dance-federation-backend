@@ -1,0 +1,71 @@
+from drf_yasg.utils import swagger_auto_schema
+from rest_framework import status
+from rest_framework.response import Response
+from rest_framework.views import APIView
+
+from apps.users.api.v1.services.user_services import JudgeService, TeacherService, StudentService
+
+
+class JudgeListAPIView(APIView):
+    @swagger_auto_schema(
+        tags=["Users"],
+        operation_description="Judges list",
+    )
+    def get(self,request, *args, **kwargs):
+        service = JudgeService(request=request)
+        judges = service.get_judges_list()
+        return Response(judges, status=status.HTTP_200_OK)
+
+class JudgeDetailAPIView(APIView):
+    @swagger_auto_schema(
+        tags=["Users"],
+        operation_description="Judges detail",
+    )
+
+    def get(self, request, *args, **kwargs):
+        pk = kwargs.get("pk")
+        service = JudgeService(request=request)
+        judge = service.get_judge_detail(pk=pk)
+        return Response(judge, status=status.HTTP_200_OK)
+
+class TeacherListAPIView(APIView):
+    @swagger_auto_schema(
+        tags=["Users"],
+        operation_description="Teacher list",
+    )
+    def get(self,request, *args, **kwargs):
+        service = TeacherService(request=request)
+        teachers = service.get_teachers_list()
+        return Response(teachers, status=status.HTTP_200_OK)
+
+class TeacherDetailAPIView(APIView):
+    @swagger_auto_schema(
+        tags=["Users"],
+        operation_description="Teacher detail",
+    )
+    def get(self, request, *args, **kwargs):
+        pk = kwargs.get("pk")
+        service = TeacherService(request=request)
+        teacher = service.get_teacher_detail(pk=pk)
+        return Response(teacher, status=status.HTTP_200_OK)
+
+class StudentListAPIView(APIView):
+    @swagger_auto_schema(
+        tags=["Users"],
+        operation_description="Student list",
+    )
+    def get(self,request, *args, **kwargs):
+        service = StudentService(request=request)
+        students = service.get_students_list()
+        return Response(students, status=status.HTTP_200_OK)
+
+class StudentDetailAPIView(APIView):
+    @swagger_auto_schema(
+        tags=["Users"],
+        operation_description="Student detail",
+    )
+    def get(self, request, *args, **kwargs):
+        pk = kwargs.get("pk")
+        service = StudentService(request=request)
+        student = service.get_student_detail(pk=pk)
+        return Response(student, status=status.HTTP_200_OK)
