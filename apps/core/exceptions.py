@@ -90,16 +90,6 @@ class TryAgainException(BaseAPIException):
     default_message = _("Try again")
     default_message_key = "try_again"
 
-
-class BaseUnauthorizedException(BaseAPIException):
-    status_code = status.HTTP_401_UNAUTHORIZED
-    default_message = _("Unauthorized")
-    default_message_key = "unauthorized"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
 class ValidationError(BaseAPIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_message = _("Validation error")
@@ -107,16 +97,6 @@ class ValidationError(BaseAPIException):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-
-class ExternalServiceException(BaseAPIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_message = "External Service error"
-    default_message_key = "external_service_error"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
 
 class ActionNotAllowedException(BaseAPIException):
     status_code = status.HTTP_403_FORBIDDEN
@@ -144,16 +124,6 @@ class ObjectNotFoundException(BaseAPIException):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
-
-class InvalidDateRangeException(BaseAPIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_message = _("Invalid date range.")
-    default_message_key = "invalid_date_range"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
 class InvalidObjectException(BaseAPIException):
     status_code = status.HTTP_422_UNPROCESSABLE_ENTITY
     default_message = _("Invalid object.")
@@ -161,16 +131,6 @@ class InvalidObjectException(BaseAPIException):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-
-class InvalidAuthCredentialsException(BaseAPIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_message = _("Invalid authentication credentials")
-    default_message_key = "invalid_credentials"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
 
 class PermissionDeniedException(BaseAPIException):
     status_code = status.HTTP_403_FORBIDDEN
@@ -181,100 +141,5 @@ class PermissionDeniedException(BaseAPIException):
         super().__init__(*args, **kwargs)
 
 
-class UserAlreadyExistsException(BaseAPIException):
-    status_code = status.HTTP_409_CONFLICT
-    default_message = _("The user already exists")
-    default_message_key = "user_already_exists"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
 
 
-class UserDoesNotExistsException(BaseAPIException):
-    status_code = status.HTTP_404_NOT_FOUND
-    default_message = _("The user does not exists")
-    default_message_key = "user_does_not_exists"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class FolderNotMoveException(BaseAPIException):
-    status_code = status.HTTP_409_CONFLICT
-    default_message = _("Cannot move folder into its child")
-    default_message_key = "can_not_move_folder_into_its_child"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class FolderNotFoundException(BaseAPIException):
-    status_code = status.HTTP_404_NOT_FOUND
-    default_message = _("Folder not found")
-    default_message_key = "folder_not_found"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class FileNotFoundException(BaseAPIException):
-    status_code = status.HTTP_404_NOT_FOUND
-    default_message = _("File not found")
-    default_message_key = "file_not_found"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class TypeShouldBeFolderOrFileException(BaseAPIException):
-    status_code = status.HTTP_404_NOT_FOUND
-    default_message = _("Type should be folder or file")
-    default_message_key = "type_should_be_folder_or_file"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class FolderCanNotBeMovedIntoItselfException(BaseAPIException):
-    status_code = status.HTTP_404_NOT_FOUND
-    default_message = _("Folder can not be moved into itself")
-    default_message_key = "folder_can_not_be_moved_into_itself"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class OldPasswordRequiredException(BaseAPIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_message = _("Old password required")
-    default_message_key = "old_password_required"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class PasswordIncorrectException(BaseAPIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_message = _("Incorrect old password")
-    default_message_key = "incorrect_old_password"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class NewPasswordRequiredException(BaseAPIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_message = _("New password required")
-    default_message_key = "new_password_required"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-
-class PasswordsDontMatchException(BaseAPIException):
-    status_code = status.HTTP_400_BAD_REQUEST
-    default_message = _("Passwords do not match")
-    default_message_key = "passwords_do_not_match"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
