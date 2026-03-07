@@ -10,7 +10,7 @@ dependencies = [
     "djangorestframework>=3.16.1",
     "drf-yasg>=1.21.15",
     "pillow>=12.1.1",
-    "psycopg2>=2.9.11",
+    "psycopg2-binary>=2.9.11",
     "python-dotenv>=1.2.2",
 ]
 
