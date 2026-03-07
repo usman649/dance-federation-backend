@@ -41,8 +41,14 @@ INSTALLED_APPS = [
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "apps.core",
-    "drf_yasg"
+
+    'apps.core',
+    'apps.news',
+
+    'rest_framework',
+    'drf_yasg',
+
+
 ]
 
 MIDDLEWARE = [
@@ -136,4 +142,6 @@ MEDIA_ROOT = BASE_DIR / "media"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-
+REST_FRAMEWORK = {
+    'EXCEPTION_HANDLER': 'apps.core.exceptions.drf_exception_handler',
+}
