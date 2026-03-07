@@ -1,28 +1,29 @@
 from django.utils.translation import gettext_lazy as _
-
+from apps.abstraction.base_model import CreatedUpdatedAbstractModel
 from django.db import models
 
 
-class City(models.Model):
+class City(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=50)
     def __str__(self):
         return self.name
 
 
 
-class Class(models.Model):
+class Class(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=50)
 
     def __str__(self):
         return self.name
 
-class Club(models.Model):
+class Club(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=50)
+    image = models.ImageField(upload_to='club/', null=True)
 
     def __str__(self):
         return self.name
 
-class SocialMedia(models.Model):
+class SocialMedia(CreatedUpdatedAbstractModel):
     club = models.ForeignKey(Club, on_delete=models.CASCADE, null=True)
     name = models.CharField(max_length=50)
     link = models.CharField(max_length=200)
@@ -30,7 +31,7 @@ class SocialMedia(models.Model):
     def __str__(self):
         return self.name
 
-class Branch(models.Model):
+class Branch(CreatedUpdatedAbstractModel):
     club = models.ForeignKey(Club, on_delete=models.CASCADE, null=True)
     address = models.CharField(max_length=123)
     phone_number = models.CharField(max_length=12)
@@ -46,7 +47,7 @@ class StatusChoices(models.TextChoices):
 
 
 
-class Judge(models.Model):
+class Judge(CreatedUpdatedAbstractModel):
     full_name = models.CharField(max_length=50)
     image = models.ImageField(upload_to='users/judge')
     birthdate = models.DateField()
@@ -59,7 +60,7 @@ class Judge(models.Model):
         return f"{self.full_name} - {self.referee_category} - {self.status}"
 
 
-class Teacher(models.Model):
+class Teacher(CreatedUpdatedAbstractModel):
     full_name = models.CharField(max_length=50)
     image = models.ImageField(upload_to='users/teacher')
     birthdate = models.DateField()
@@ -71,7 +72,7 @@ class Teacher(models.Model):
         return f"{self.full_name} - {self.club} - {self.status}"
 
 
-class Student(models.Model):
+class Student(CreatedUpdatedAbstractModel):
     class GenderChoices(models.TextChoices):
         MALE = 'M', _('Male')
         FEMALE = 'F', _('Female')
