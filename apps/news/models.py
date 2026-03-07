@@ -5,6 +5,7 @@ from ..abstraction.base_model import CreatedUpdatedAbstractModel
 class News(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
+    image = models.ImageField(upload_to="news", blank=True, null=True)
     category = models.ForeignKey("NewsCategory", on_delete=models.CASCADE,blank=True, null=True)
 
     def __str__(self):
@@ -23,9 +24,8 @@ class NewsCategory(CreatedUpdatedAbstractModel):
         ordering = ['-created_at']
 
 class NewsGallery(CreatedUpdatedAbstractModel):
-    news = models.ForeignKey("News", on_delete=models.CASCADE,blank=True, null=True)
+    news = models.ForeignKey("News", on_delete=models.CASCADE,blank=True, null=True,related_name='images')
     image = models.ImageField(upload_to="news_gallery", blank=True, null=True)
-    is_main= models.BooleanField(default=False)
 
     class Meta:
         ordering = ['-created_at']

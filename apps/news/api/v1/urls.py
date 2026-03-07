@@ -7,5 +7,10 @@ urlpatterns = [
         views.NewsListAPIView.as_view(),
         name='news_list'
     ),
+    path(
+        'news/<int:pk>/',
+        views.NewsDetailAPIView.as_view(),
+        name='news_detail'
+    ),
 
 ]
