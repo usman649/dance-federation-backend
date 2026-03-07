@@ -1,3 +1,4 @@
+from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
 from rest_framework import status
 from rest_framework.response import Response
@@ -53,6 +54,32 @@ class StudentListAPIView(APIView):
     @swagger_auto_schema(
         tags=["Users"],
         operation_description="Student list",
+        manual_parameters=[
+            openapi.Parameter(
+                name="full_name",
+                in_=openapi.IN_QUERY,
+                description="filter student by name",
+                type=openapi.TYPE_STRING,
+            ),
+            openapi.Parameter(
+                name="student_id",
+                in_=openapi.IN_QUERY,
+                description="filter student by student id",
+                type=openapi.TYPE_INTEGER,
+            ),
+            openapi.Parameter(
+                name="club",
+                in_=openapi.IN_QUERY,
+                description="filter student by club",
+                type=openapi.TYPE_INTEGER,
+            ),
+            openapi.Parameter(
+                name="status",
+                in_=openapi.IN_QUERY,
+                description="filter student by status",
+                type=openapi.TYPE_STRING,
+            ),
+        ],
     )
     def get(self,request, *args, **kwargs):
         service = StudentService(request=request)

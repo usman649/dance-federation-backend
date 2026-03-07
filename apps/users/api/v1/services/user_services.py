@@ -1,3 +1,5 @@
+from apps.core.exceptions import ObjectNotFoundException
+from apps.users.api.v1.filters.user_filter import StudentDetailFilter
 from apps.users.api.v1.serializers.user_serializer import JudgeListSerializer, JudgeDetailSerializer, \
     TeacherListSerializer, TeacherDetailSerializer, StudentListSerializer, StudentDetailSerializer
 from apps.users.models import Judge, Teacher, Student
@@ -14,8 +16,10 @@ class JudgeService:
         return serializer.data
 
     def get_judge_detail(self, pk):
-        judge = Judge.objects.get(id=pk)
-        serializer = JudgeDetailSerializer(judge)
+        judge = Judge.objects.filter(id=pk).first()
+        if not judge:
+            raise ObjectNotFoundException()
+        serializer = JudgeDetailSerializer(judge, context={'request': self.request})
         return serializer.data
 
 class TeacherService:
@@ -28,8 +32,10 @@ class TeacherService:
         return serializer.data
 
     def get_teacher_detail(self, pk):
-        teacher = Teacher.objects.get(pk=pk)
-        serializer = TeacherDetailSerializer(teacher)
+        teacher = Teacher.objects.filter(id=pk).first()
+        if not teacher:
+            raise ObjectNotFoundException()
+        serializer = TeacherDetailSerializer(teacher, context={'request': self.request})
         return serializer.data
 
 class StudentService:
@@ -38,10 +44,15 @@ class StudentService:
 
     def get_students_list(self):
         students = Student.objects.all()
-        serializer = StudentListSerializer(students, many=True)
+        student = StudentDetailFilter(
+            self.request.query_params, queryset=students
+        ).qs
+        serializer = StudentListSerializer(student, many=True)
         return serializer.data
 
     def get_student_detail(self, pk):
-        student = Student.objects.get(pk=pk)
-        serializer = StudentDetailSerializer(student)
+        student = Student.objects.filter(id=pk).first()
+        if not student:
+            raise ObjectNotFoundException()
+        serializer = StudentDetailSerializer(student, context={'request': self.request})
         return serializer.data

@@ -9,18 +9,6 @@ class City(models.Model):
         return self.name
 
 
-class Branch(models.Model):
-    address = models.CharField(max_length=123)
-    phone_number = models.CharField(max_length=12)
-    def __str__(self):
-        return self.address
-
-class SocialMedia(models.Model):
-    name = models.CharField(max_length=50)
-    link = models.URLField()
-
-    def __str__(self):
-        return self.name
 
 class Class(models.Model):
     name = models.CharField(max_length=50)
@@ -30,12 +18,24 @@ class Class(models.Model):
 
 class Club(models.Model):
     name = models.CharField(max_length=50)
-    branch = models.ManyToManyField(Branch, null=True)
-    social_media = models.ManyToManyField(SocialMedia, null=True)
-    classes = models.ManyToManyField(Class, null=True)
 
     def __str__(self):
         return self.name
+
+class SocialMedia(models.Model):
+    club = models.ForeignKey(Club, on_delete=models.CASCADE, null=True)
+    name = models.CharField(max_length=50)
+    link = models.CharField(max_length=200)
+
+    def __str__(self):
+        return self.name
+
+class Branch(models.Model):
+    club = models.ForeignKey(Club, on_delete=models.CASCADE, null=True)
+    address = models.CharField(max_length=123)
+    phone_number = models.CharField(max_length=12)
+    def __str__(self):
+        return self.address
 
 
 class StatusChoices(models.TextChoices):
@@ -84,7 +84,7 @@ class Student(models.Model):
     club = models.ForeignKey(Club, on_delete=models.SET_NULL, null=True)
     teacher = models.ForeignKey(Teacher, on_delete=models.SET_NULL, null=True)
     city = models.ForeignKey(City, on_delete=models.SET_NULL, null=True)
-    points = models.IntegerField(default=0)
+    points = models.FloatField(default=0)
     status = models.CharField(max_length=100, choices=StatusChoices.choices, default=StatusChoices.ACTIVE)
 
     def __str__(self):
