@@ -1,6 +1,6 @@
 from apps.core.exceptions import ObjectNotFoundException
-from apps.users.api.v1.filters.user_filter import StudentDetailFilter
-from apps.users.api.v1.serializers.user_serializer import JudgeListSerializer, JudgeDetailSerializer, \
+from apps.users.api.v1.filters.users import StudentDetailFilter
+from apps.users.api.v1.serializers.users import JudgeListSerializer, JudgeDetailSerializer, \
     TeacherListSerializer, TeacherDetailSerializer, StudentListSerializer, StudentDetailSerializer
 from apps.users.models import Judge, Teacher, Student
 
@@ -12,7 +12,7 @@ class JudgeService:
     def get_judges_list(self):
         judges = Judge.objects.all()
 
-        serializer = JudgeListSerializer(judges, many=True)
+        serializer = JudgeListSerializer(judges, many=True, context={'request': self.request})
         return serializer.data
 
     def get_judge_detail(self, pk):
@@ -28,7 +28,7 @@ class TeacherService:
 
     def get_teachers_list(self):
         teachers = Teacher.objects.all()
-        serializer = TeacherListSerializer(teachers, many=True)
+        serializer = TeacherListSerializer(teachers, many=True, context={'request': self.request})
         return serializer.data
 
     def get_teacher_detail(self, pk):
@@ -47,7 +47,7 @@ class StudentService:
         student = StudentDetailFilter(
             self.request.query_params, queryset=students
         ).qs
-        serializer = StudentListSerializer(student, many=True)
+        serializer = StudentListSerializer(student, many=True, context={'request': self.request})
         return serializer.data
 
     def get_student_detail(self, pk):

@@ -1,5 +1,5 @@
 from django.urls import path
-from apps.users.api.v1.views.user_views import JudgeListAPIView, JudgeDetailAPIView, TeacherDetailAPIView, \
+from apps.users.api.v1.views.users import JudgeListAPIView, JudgeDetailAPIView, TeacherDetailAPIView, \
     TeacherListAPIView, StudentListAPIView, StudentDetailAPIView
 
 urlpatterns = [

@@ -4,7 +4,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.users.api.v1.services.user_services import JudgeService, TeacherService, StudentService
+from apps.users.api.v1.services.users import JudgeService, TeacherService, StudentService
 
 
 class JudgeListAPIView(APIView):
