@@ -7,6 +7,8 @@ requires-python = ">=3.13"
 dependencies = [
     "django>=6.0.3",
     "djangorestframework>=3.16.1",
+    "drf-yasg>=1.21.15",
+    "pillow>=12.1.1",
     "psycopg2>=2.9.11",
     "python-dotenv>=1.2.2",
 ]

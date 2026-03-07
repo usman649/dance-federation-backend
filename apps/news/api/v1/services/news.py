@@ -9,7 +9,6 @@ from apps.news.api.v1.serializers.news import (
     NewsGallerySerializer,
 )
 from rest_framework import status
-from rest_framework.response import Response
 
 class NewsListService:
     def __init__(self,request):
@@ -20,6 +19,7 @@ class NewsListService:
 
     def get(self,*args,**kwargs):
         news = News.objects.all()
+
         serializer = NewsSerializer(
             news,
             many=True,

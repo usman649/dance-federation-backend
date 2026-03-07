@@ -1,16 +1,15 @@
 from rest_framework.views import APIView
 from apps.news.api.v1.services.news import NewsListService
-from apps.core.swagger import auto_schema
+from drf_yasg.utils import swagger_auto_schema
 
 class NewsListAPIView(APIView):
-    @auto_schema(
-        controller_map={200 : NewsListService},
+    @swagger_auto_schema(
         tags=["News"],
         operation_description="News list",
 
     )
     def get(self,request, *args, **kwargs):
-        return NewsListService(request=request).execute()
+        return NewsListService(request=request)
 
 
 

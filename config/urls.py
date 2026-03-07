@@ -7,17 +7,17 @@ from drf_yasg import openapi
 from drf_yasg.views import get_schema_view
 from rest_framework import permissions
 
-admin.site.site_header = " Admin"
-admin.site.site_title = "Admin"
-admin.site.index_title = "Welcome  dashboard"
+admin.site.site_header = "DanceUnion project Admin"
+admin.site.site_title = "DanceUnion project Admin"
+admin.site.index_title = "Welcome to DanceUnion project dashboard"
 
 schema_view = get_schema_view(
     openapi.Info(
-        title="project API",
+        title="DanceUnion project API",
         default_version="v1",
-        description="API for ",
+        description="API for DanceUnion project",
         terms_of_service="",
-        contact=openapi.Contact(email="odiljonabduvaitov@gmail.com"),
+        contact=openapi.Contact(email="abdulazizy414@gmail.com"),
         license=openapi.License(name="BSD License"),
     ),
     public=True,
@@ -25,11 +25,11 @@ schema_view = get_schema_view(
 )
 urlpatterns = [
     path("admin/", admin.site.urls),
+    path("api/", include("apps.core.api.urls")),
     path("api/", include("apps.news.api.urls")),
     re_path(r"static/(?P<path>.*)$", serve, {"document_root": settings.STATIC_ROOT}),
     re_path(r"media/(?P<path>.*)$", serve, {"document_root": settings.MEDIA_ROOT}),
 ]
-
 
 if settings.DEBUG:
     urlpatterns += [

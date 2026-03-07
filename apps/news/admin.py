@@ -6,7 +6,7 @@ from .models import (
 )
 @admin.register(News)
 class NewsAdmin(admin.ModelAdmin):
-    list_display = ('name','description','image','category')
+    list_display = ('name','description','category')
     list_filter =  ('name','description','category')
     search_fields = ('name','description','category')
 
