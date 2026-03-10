@@ -8,7 +8,6 @@ from apps.users.api.v1.services.users import (
     JudgeService,
     TeacherService,
     StudentService,
-    AnnouncementService,
 )
 
 
@@ -105,14 +104,3 @@ class StudentDetailAPIView(APIView):
         service = StudentService(request=request)
         student = service.get_student_detail(pk=pk)
         return Response(student, status=status.HTTP_200_OK)
-
-
-class AnnouncementAPIView(APIView):
-    @swagger_auto_schema(
-        tags=["Announcements"],
-        operation_description="Announcements list",
-    )
-    def get(self, request, *args, **kwargs):
-        service = AnnouncementService(request=request)
-        announcements = service.get_announcements()
-        return Response(announcements, status=status.HTTP_200_OK)

@@ -8,7 +8,6 @@ from apps.users.models import (
     SocialMedia,
     Class,
     Club,
-    Announcement,
 )
 
 
@@ -60,10 +59,3 @@ class ClassAdmin(admin.ModelAdmin):
 class ClubAdmin(admin.ModelAdmin):
     list_display = ["id", "name"]
     search_fields = ["id", "name"]
-
-
-@admin.register(Announcement)
-class AnnouncementAdmin(admin.ModelAdmin):
-    list_display = ["id", "link", "is_active"]
-    list_filter = ["is_active"]
-    search_fields = ["id", "link"]
