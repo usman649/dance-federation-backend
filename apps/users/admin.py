@@ -45,3 +45,4 @@ class ClassAdmin(admin.ModelAdmin):
 class ClubAdmin(admin.ModelAdmin):
     list_display = ["id", "name"]
     search_fields = ["id", "name"]
+

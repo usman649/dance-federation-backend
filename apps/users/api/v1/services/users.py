@@ -56,3 +56,5 @@ class StudentService:
             raise ObjectNotFoundException()
         serializer = StudentDetailSerializer(student, context={'request': self.request})
         return serializer.data
+
+

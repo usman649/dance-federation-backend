@@ -96,3 +96,4 @@ class StudentDetailAPIView(APIView):
         service = StudentService(request=request)
         student = service.get_student_detail(pk=pk)
         return Response(student, status=status.HTTP_200_OK)
+

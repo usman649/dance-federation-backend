@@ -90,3 +90,6 @@ class Student(CreatedUpdatedAbstractModel):
 
     def __str__(self):
         return f"{self.full_name} - {self.club} - {self.classes} - {self.status}"
+
+
+
