@@ -1,5 +1,5 @@
 from django.contrib import admin
-from apps.users.models import Judge, Teacher, Student, City, Branch, SocialMedia, Class, Club, ContactMessage, Contact
+from apps.users.models import Judge, Teacher, Student, City, Branch, SocialMedia, Class, Club
 
 
 @admin.register(Judge)
@@ -46,13 +46,3 @@ class ClubAdmin(admin.ModelAdmin):
     list_display = ["id", "name"]
     search_fields = ["id", "name"]
 
-
-@admin.register(ContactMessage)
-class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ["id", "full_name", "email", "message"]
-    search_fields = ["id", "full_name", "email", "message"]
-    list_filter = ["created_at"]
-
-@admin.register(Contact)
-class Contact(admin.ModelAdmin):
-    list_display = ["id", "email", "phone_number", "address"]

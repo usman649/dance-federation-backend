@@ -1,9 +1,8 @@
 from apps.core.exceptions import ObjectNotFoundException
 from apps.users.api.v1.filters.users import StudentDetailFilter
 from apps.users.api.v1.serializers.users import JudgeListSerializer, JudgeDetailSerializer, \
-    TeacherListSerializer, TeacherDetailSerializer, StudentListSerializer, StudentDetailSerializer, \
-    ContactMessageSerializer, ContactSerializer
-from apps.users.models import Judge, Teacher, Student, Contact
+    TeacherListSerializer, TeacherDetailSerializer, StudentListSerializer, StudentDetailSerializer
+from apps.users.models import Judge, Teacher, Student
 
 
 class JudgeService:
@@ -59,17 +58,3 @@ class StudentService:
         return serializer.data
 
 
-class ContactMessageService:
-    def __init__(self, request):
-        self.request = request
-
-    def create_message(self):
-        serializer = ContactMessageSerializer(data=self.request.data)
-        if serializer.is_valid():
-            serializer.save()
-        return serializer.data
-
-    def get_contact(self):
-        contact = Contact.objects.filter(main=True).first()
-        serializer = ContactSerializer(contact, context={'request': self.request})
-        return serializer.data

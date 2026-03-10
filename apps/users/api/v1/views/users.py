@@ -4,8 +4,7 @@ from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from apps.users.api.v1.serializers.users import ContactMessageSerializer
-from apps.users.api.v1.services.users import JudgeService, TeacherService, StudentService, ContactMessageService
+from apps.users.api.v1.services.users import JudgeService, TeacherService, StudentService
 
 
 class JudgeListAPIView(APIView):
@@ -98,23 +97,3 @@ class StudentDetailAPIView(APIView):
         student = service.get_student_detail(pk=pk)
         return Response(student, status=status.HTTP_200_OK)
 
-
-class ContactMessageAPIView(APIView):
-    @swagger_auto_schema(
-        tags=["Users"],
-        operation_description="Contact message",
-        request_body=ContactMessageSerializer,
-    )
-    def post(self,request, *args, **kwargs):
-        service = ContactMessageService(request=request)
-        message = service.create_message()
-        return Response(message, status=status.HTTP_201_CREATED)
-
-    @swagger_auto_schema(
-        tags=["Users"],
-        operation_description="Contact message",
-    )
-    def get(self,request, *args, **kwargs):
-        service = ContactMessageService(request=request)
-        message = service.get_contact()
-        return Response(message, status=status.HTTP_201_CREATED)
