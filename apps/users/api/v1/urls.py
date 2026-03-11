@@ -1,6 +1,13 @@
 from django.urls import path
-from apps.users.api.v1.views.users import JudgeListAPIView, JudgeDetailAPIView, TeacherDetailAPIView, \
-    TeacherListAPIView, StudentListAPIView, StudentDetailAPIView
+
+from apps.users.api.v1.views.users import (
+    JudgeListAPIView,
+    JudgeDetailAPIView,
+    TeacherDetailAPIView,
+    TeacherListAPIView,
+    StudentListAPIView,
+    StudentDetailAPIView,
+)
 
 urlpatterns = [
     path("judges/", JudgeListAPIView.as_view(), name="judge_list"),
