@@ -10,3 +10,5 @@ class ClubService:
         clubs = Club.objects.all()
         serializer = ClubSerializer(clubs, many=True, context={"request": self.request})
         return serializer.data
+
+
