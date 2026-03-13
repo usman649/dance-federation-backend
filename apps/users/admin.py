@@ -57,5 +57,5 @@ class ClassAdmin(admin.ModelAdmin):
 
 @admin.register(Club)
 class ClubAdmin(admin.ModelAdmin):
-    list_display = ["id", "name", "management", "address", "phone_number", "instagram"]
-    search_fields = ["id", "name", "address", "phone_number"]
+    list_display = ["id", "name"]
+    search_fields = ["id", "name"]
