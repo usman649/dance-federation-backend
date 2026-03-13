@@ -1,6 +1,7 @@
 from django.utils.translation import gettext_lazy as _
 from apps.abstraction.base_model import CreatedUpdatedAbstractModel
 from django.db import models
+from apps.core.models import Club
 
 
 class City(CreatedUpdatedAbstractModel):
@@ -12,14 +13,6 @@ class City(CreatedUpdatedAbstractModel):
 
 class Class(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=50)
-
-    def __str__(self):
-        return self.name
-
-
-class Club(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=50)
-    image = models.ImageField(upload_to="club/", null=True)
 
     def __str__(self):
         return self.name

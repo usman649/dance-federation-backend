@@ -1,11 +1,20 @@
 from rest_framework import serializers
 
-from apps.core.models import ContactMessage, Contact
 from apps.users.models import Club
+from apps.core.api.v1.serializers.about_us import ManagementSerializer
 
 
-class ClubSerializer(serializers.ModelSerializer):
+class ClubListSerializer(serializers.ModelSerializer):
+    management = ManagementSerializer(read_only=True)
+
     class Meta:
         model = Club
-        fields = ("id", "name")
-
+        fields = (
+            "id",
+            "name",
+            "address",
+            "image",
+            "phone_number",
+            "instagram",
+            "management",
+        )
