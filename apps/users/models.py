@@ -19,7 +19,16 @@ class Class(CreatedUpdatedAbstractModel):
 
 class Club(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=50)
+    address = models.CharField(max_length=255, null=True)
     image = models.ImageField(upload_to="club/", null=True)
+    phone_number = models.CharField(max_length=14, null=True)
+    instagram = models.CharField(max_length=255, null=True)
+    management = models.ForeignKey(
+        "core.Management",
+        on_delete=models.CASCADE,
+        null=True,
+        related_name="management",
+    )
 
     def __str__(self):
         return self.name
