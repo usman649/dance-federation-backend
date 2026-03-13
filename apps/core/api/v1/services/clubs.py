@@ -1,14 +1,14 @@
-from apps.core.api.v1.serializers.clubs import ClubSerializer
+from apps.core.api.v1.serializers.clubs import ClubListSerializer
 from apps.users.models import Club
 
 
-class ClubService:
+class ClubListService:
     def __init__(self, request):
         self.request = request
 
-    def get_club_list(self):
+    def get_clubs_list(self):
         clubs = Club.objects.all()
-        serializer = ClubSerializer(clubs, many=True, context={"request": self.request})
+        serializer = ClubListSerializer(
+            clubs, many=True, context={"request": self.request}
+        )
         return serializer.data
-
-

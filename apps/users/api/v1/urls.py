@@ -7,7 +7,6 @@ from apps.users.api.v1.views.users import (
     TeacherListAPIView,
     StudentListAPIView,
     StudentDetailAPIView,
-    ClubListAPIView,
 )
 
 urlpatterns = [
@@ -17,5 +16,4 @@ urlpatterns = [
     path("teachers/<int:pk>/", TeacherDetailAPIView.as_view(), name="judge_detail"),
     path("students/", StudentListAPIView.as_view(), name="student_list"),
     path("students/<int:pk>/", StudentDetailAPIView.as_view(), name="student_detail"),
-    path("clubs/", ClubListAPIView.as_view(), name="club_list"),
 ]

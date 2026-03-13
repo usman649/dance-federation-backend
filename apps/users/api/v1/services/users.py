@@ -7,9 +7,8 @@ from apps.users.api.v1.serializers.users import (
     TeacherDetailSerializer,
     StudentListSerializer,
     StudentDetailSerializer,
-    ClubListSerializer,
 )
-from apps.users.models import Judge, Teacher, Student, Club
+from apps.users.models import Judge, Teacher, Student
 
 
 class JudgeService:
@@ -68,16 +67,4 @@ class StudentService:
         if not student:
             raise ObjectNotFoundException()
         serializer = StudentDetailSerializer(student, context={"request": self.request})
-        return serializer.data
-
-
-class ClubService:
-    def __init__(self, request):
-        self.request = request
-
-    def get_clubs_list(self):
-        clubs = Club.objects.all()
-        serializer = ClubListSerializer(
-            clubs, many=True, context={"request": self.request}
-        )
         return serializer.data

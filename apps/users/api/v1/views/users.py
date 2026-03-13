@@ -8,7 +8,6 @@ from apps.users.api.v1.services.users import (
     JudgeService,
     TeacherService,
     StudentService,
-    ClubService,
 )
 
 
@@ -105,14 +104,3 @@ class StudentDetailAPIView(APIView):
         service = StudentService(request=request)
         student = service.get_student_detail(pk=pk)
         return Response(student, status=status.HTTP_200_OK)
-
-
-class ClubListAPIView(APIView):
-    @swagger_auto_schema(
-        tags=["Users"],
-        operation_description="Club list",
-    )
-    def get(self, request, *args, **kwargs):
-        service = ClubService(request=request)
-        clubs = service.get_clubs_list()
-        return Response(clubs, status=status.HTTP_200_OK)
