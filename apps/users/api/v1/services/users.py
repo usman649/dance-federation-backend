@@ -1,12 +1,9 @@
 from apps.core.exceptions import ObjectNotFoundException
 from apps.users.api.v1.filters.users import StudentDetailFilter
 from apps.users.api.v1.serializers.users import (
-    JudgeListSerializer,
-    JudgeDetailSerializer,
-    TeacherListSerializer,
-    TeacherDetailSerializer,
-    StudentListSerializer,
-    StudentDetailSerializer,
+    JudgeSerializer,
+    TeacherSerializer,
+    StudentSerializer,
 )
 from apps.users.models import Judge, Teacher, Student
 
@@ -18,7 +15,7 @@ class JudgeService:
     def get_judges_list(self):
         judges = Judge.objects.all()
 
-        serializer = JudgeListSerializer(
+        serializer = JudgeSerializer(
             judges, many=True, context={"request": self.request}
         )
         return serializer.data
@@ -27,7 +24,7 @@ class JudgeService:
         judge = Judge.objects.filter(id=pk).first()
         if not judge:
             raise ObjectNotFoundException()
-        serializer = JudgeDetailSerializer(judge, context={"request": self.request})
+        serializer = JudgeSerializer(judge, context={"request": self.request})
         return serializer.data
 
 
@@ -37,7 +34,7 @@ class TeacherService:
 
     def get_teachers_list(self):
         teachers = Teacher.objects.all()
-        serializer = TeacherListSerializer(
+        serializer = TeacherSerializer(
             teachers, many=True, context={"request": self.request}
         )
         return serializer.data
@@ -46,7 +43,7 @@ class TeacherService:
         teacher = Teacher.objects.filter(id=pk).first()
         if not teacher:
             raise ObjectNotFoundException()
-        serializer = TeacherDetailSerializer(teacher, context={"request": self.request})
+        serializer = TeacherSerializer(teacher, context={"request": self.request})
         return serializer.data
 
 
@@ -57,7 +54,7 @@ class StudentService:
     def get_students_list(self):
         students = Student.objects.all()
         student = StudentDetailFilter(self.request.query_params, queryset=students).qs
-        serializer = StudentListSerializer(
+        serializer = StudentSerializer(
             student, many=True, context={"request": self.request}
         )
         return serializer.data
@@ -66,5 +63,5 @@ class StudentService:
         student = Student.objects.filter(id=pk).first()
         if not student:
             raise ObjectNotFoundException()
-        serializer = StudentDetailSerializer(student, context={"request": self.request})
+        serializer = StudentSerializer(student, context={"request": self.request})
         return serializer.data

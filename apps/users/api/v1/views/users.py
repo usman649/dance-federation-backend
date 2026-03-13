@@ -3,7 +3,7 @@ from drf_yasg.utils import swagger_auto_schema
 from rest_framework import status
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
+from apps.core.utils import get_paginated_response
 from apps.users.api.v1.services.users import (
     JudgeService,
     TeacherService,
@@ -19,7 +19,9 @@ class JudgeListAPIView(APIView):
     def get(self, request, *args, **kwargs):
         service = JudgeService(request=request)
         judges = service.get_judges_list()
-        return Response(judges, status=status.HTTP_200_OK)
+        return Response(
+            get_paginated_response(judges, **kwargs), status=status.HTTP_200_OK
+        )
 
 
 class JudgeDetailAPIView(APIView):
@@ -42,7 +44,9 @@ class TeacherListAPIView(APIView):
     def get(self, request, *args, **kwargs):
         service = TeacherService(request=request)
         teachers = service.get_teachers_list()
-        return Response(teachers, status=status.HTTP_200_OK)
+        return Response(
+            get_paginated_response(teachers, **kwargs), status=status.HTTP_200_OK
+        )
 
 
 class TeacherDetailAPIView(APIView):
@@ -69,29 +73,19 @@ class StudentListAPIView(APIView):
                 type=openapi.TYPE_STRING,
             ),
             openapi.Parameter(
-                name="student_id",
+                name="age",
                 in_=openapi.IN_QUERY,
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
-            ),
-            openapi.Parameter(
-                name="club",
-                in_=openapi.IN_QUERY,
-                description="filter student by club",
-                type=openapi.TYPE_INTEGER,
-            ),
-            openapi.Parameter(
-                name="status",
-                in_=openapi.IN_QUERY,
-                description="filter student by status",
-                type=openapi.TYPE_STRING,
             ),
         ],
     )
     def get(self, request, *args, **kwargs):
         service = StudentService(request=request)
         students = service.get_students_list()
-        return Response(students, status=status.HTTP_200_OK)
+        return Response(
+            get_paginated_response(students, **kwargs), status=status.HTTP_200_OK
+        )
 
 
 class StudentDetailAPIView(APIView):

@@ -90,6 +90,7 @@ class TryAgainException(BaseAPIException):
     default_message = _("Try again")
     default_message_key = "try_again"
 
+
 class ValidationError(BaseAPIException):
     status_code = status.HTTP_400_BAD_REQUEST
     default_message = _("Validation error")
@@ -97,6 +98,7 @@ class ValidationError(BaseAPIException):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
+
 
 class ActionNotAllowedException(BaseAPIException):
     status_code = status.HTTP_403_FORBIDDEN
@@ -124,6 +126,7 @@ class ObjectNotFoundException(BaseAPIException):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+
 class InvalidObjectException(BaseAPIException):
     status_code = status.HTTP_422_UNPROCESSABLE_ENTITY
     default_message = _("Invalid object.")
@@ -132,6 +135,7 @@ class InvalidObjectException(BaseAPIException):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
 
+
 class PermissionDeniedException(BaseAPIException):
     status_code = status.HTTP_403_FORBIDDEN
     default_message = _("You do not have permission to perform this action.")
@@ -139,7 +143,3 @@ class PermissionDeniedException(BaseAPIException):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-
-
-
-

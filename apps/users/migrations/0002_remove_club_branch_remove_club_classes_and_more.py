@@ -5,42 +5,45 @@ from django.db import migrations, models
 
 
 class Migration(migrations.Migration):
-
     dependencies = [
-        ('users', '0001_initial'),
+        ("users", "0001_initial"),
     ]
 
     operations = [
         migrations.RemoveField(
-            model_name='club',
-            name='branch',
+            model_name="club",
+            name="branch",
         ),
         migrations.RemoveField(
-            model_name='club',
-            name='classes',
+            model_name="club",
+            name="classes",
         ),
         migrations.RemoveField(
-            model_name='club',
-            name='social_media',
+            model_name="club",
+            name="social_media",
         ),
         migrations.AddField(
-            model_name='branch',
-            name='club',
-            field=models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, to='users.club'),
+            model_name="branch",
+            name="club",
+            field=models.ForeignKey(
+                null=True, on_delete=django.db.models.deletion.CASCADE, to="users.club"
+            ),
         ),
         migrations.AddField(
-            model_name='socialmedia',
-            name='club',
-            field=models.ForeignKey(null=True, on_delete=django.db.models.deletion.CASCADE, to='users.club'),
+            model_name="socialmedia",
+            name="club",
+            field=models.ForeignKey(
+                null=True, on_delete=django.db.models.deletion.CASCADE, to="users.club"
+            ),
         ),
         migrations.AlterField(
-            model_name='socialmedia',
-            name='link',
+            model_name="socialmedia",
+            name="link",
             field=models.CharField(max_length=200),
         ),
         migrations.AlterField(
-            model_name='student',
-            name='points',
+            model_name="student",
+            name="points",
             field=models.FloatField(default=0),
         ),
     ]

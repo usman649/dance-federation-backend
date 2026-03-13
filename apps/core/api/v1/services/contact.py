@@ -1,4 +1,7 @@
-from apps.core.api.v1.serializers.contact import ContactSerializer, ContactMessageSerializer
+from apps.core.api.v1.serializers.contact import (
+    ContactSerializer,
+    ContactMessageSerializer,
+)
 from apps.core.models import Contact
 
 
@@ -14,5 +17,5 @@ class ContactMessageService:
 
     def get_contact(self):
         contact = Contact.objects.filter(main=True).first()
-        serializer = ContactSerializer(contact, context={'request': self.request})
+        serializer = ContactSerializer(contact, context={"request": self.request})
         return serializer.data
