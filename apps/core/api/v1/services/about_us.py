@@ -5,9 +5,9 @@ from apps.core.api.v1.serializers.about_us import (
     HistorySerializer,
 )
 from apps.users.models import (
-    Club,
     Student,
 )
+from apps.core.models import Club
 
 
 class AboutUsService:
