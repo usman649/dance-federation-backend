@@ -6,13 +6,16 @@ class News(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=255)
     description = models.TextField(blank=True, null=True)
     image = models.ImageField(upload_to="news", blank=True, null=True)
-    category = models.ForeignKey("NewsCategory", on_delete=models.CASCADE,blank=True, null=True)
+    category = models.ForeignKey(
+        "NewsCategory", on_delete=models.CASCADE, blank=True, null=True
+    )
 
     def __str__(self):
         return self.name
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
+
 
 class NewsCategory(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=255)
@@ -21,11 +24,14 @@ class NewsCategory(CreatedUpdatedAbstractModel):
         return self.name
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
+
 
 class NewsGallery(CreatedUpdatedAbstractModel):
-    news = models.ForeignKey("News", on_delete=models.CASCADE,blank=True, null=True,related_name='images')
+    news = models.ForeignKey(
+        "News", on_delete=models.CASCADE, blank=True, null=True, related_name="images"
+    )
     image = models.ImageField(upload_to="news_gallery", blank=True, null=True)
 
     class Meta:
-        ordering = ['-created_at']
+        ordering = ["-created_at"]
