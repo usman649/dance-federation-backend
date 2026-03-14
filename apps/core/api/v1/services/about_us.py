@@ -3,11 +3,13 @@ from apps.core.api.v1.serializers.about_us import (
     AboutUsSerializer,
     ManagementSerializer,
     HistorySerializer,
+    GoalSerializer,
 )
 from apps.users.models import (
     Student,
 )
-from apps.core.models import Club
+from apps.core.models import Club, Goal
+from apps.tournament.models import Tournament
 
 
 class AboutUsService:
@@ -56,7 +58,15 @@ class StatisticsService:
     def get_statistics(self, *args, **kwargs):
         clubs = Club.objects.count()
         students = Student.objects.count()
-        return {
-            "clubs": clubs,
-            "students": students,
-        }
+        tournaments = Tournament.objects.count()
+        return {"clubs": clubs, "students": students, "tournaments": tournaments}
+
+
+class GoalService:
+    def __init__(self, request):
+        self.request = request
+
+    def get_goals(self, *args, **kwargs):
+        goals = Goal.objects.all()
+        serializer = GoalSerializer(goals, many=True, context={"request": self.request})
+        return serializer.data

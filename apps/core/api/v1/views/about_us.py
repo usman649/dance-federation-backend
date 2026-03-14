@@ -6,6 +6,7 @@ from apps.core.api.v1.services.about_us import (
     ManagementService,
     HistoryService,
     StatisticsService,
+    GoalService,
 )
 from rest_framework import status
 
@@ -52,3 +53,14 @@ class StatisticsAPIView(APIView):
         service = StatisticsService(request=request)
         statistics = service.get_statistics()
         return Response(statistics, status=status.HTTP_200_OK)
+
+
+class GoalAPIView(APIView):
+    @swagger_auto_schema(
+        tags=["About Us"],
+        operation_summary="Goal list",
+    )
+    def get(self, request, *args, **kwargs):
+        service = GoalService(request=request)
+        goals = service.get_goals()
+        return Response(goals, status=status.HTTP_200_OK)
