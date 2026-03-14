@@ -1,12 +1,18 @@
+from apps.core.models import Club
 from apps.core.api.v1.serializers.clubs import ClubSerializer
-from apps.users.models import Club
+from apps.core.services import BaseResponse
+from rest_framework import status
 
 
-class ClubService:
+class ClubService(BaseResponse):
     def __init__(self, request):
         self.request = request
 
-    def get_club_list(self):
+    def get_clubs(self, *args, **kwargs):
         clubs = Club.objects.all()
-        serializer = ClubSerializer(clubs, many=True, context={"request": self.request})
-        return serializer.data
+        serializer = ClubSerializer(
+            clubs, many=True, context={"request": self.request}
+        ).data
+        return self.get_paginated_response(
+            serializer, **kwargs, status=status.HTTP_200_OK
+        )

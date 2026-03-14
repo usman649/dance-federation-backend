@@ -1,17 +1,15 @@
-from rest_framework import status
-from rest_framework.response import Response
 from rest_framework.views import APIView
 from drf_yasg.utils import swagger_auto_schema
 
 from apps.core.api.v1.services.clubs import ClubService
 
 
-class ClubApiView(APIView):
+class ClubAPIView(APIView):
     @swagger_auto_schema(
         tags=["Clubs"],
-        operation_description="Club list",
+        operation_description="Club List",
     )
-    def get(self, request):
+    def get(self, request, *args, **kwargs):
         service = ClubService(request=request)
-        clubs = service.get_club_list()
-        return Response(clubs, status=status.HTTP_200_OK)
+        data = service.get_clubs()
+        return data

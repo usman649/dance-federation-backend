@@ -8,6 +8,7 @@ from apps.core.models import (
     AboutUs,
     Management,
     History,
+    Club,
 )
 
 
@@ -49,3 +50,9 @@ class HistoryAdmin(admin.ModelAdmin):
     list_display = ("id", "name", "description")
     list_filter = ("id", "name", "description")
     search_fields = ("id", "name", "description")
+
+
+@admin.register(Club)
+class ClubAdmin(admin.ModelAdmin):
+    list_display = ("id", "name")
+    list_filter = ("id", "name")
