@@ -1,9 +1,6 @@
 from drf_yasg import openapi
 from drf_yasg.utils import swagger_auto_schema
-from rest_framework import status
-from rest_framework.response import Response
 from rest_framework.views import APIView
-from apps.core.utils import get_paginated_response
 from apps.users.api.v1.services.users import (
     JudgeService,
     TeacherService,
@@ -19,9 +16,7 @@ class JudgeListAPIView(APIView):
     def get(self, request, *args, **kwargs):
         service = JudgeService(request=request)
         judges = service.get_judges_list()
-        return Response(
-            get_paginated_response(judges, **kwargs), status=status.HTTP_200_OK
-        )
+        return judges
 
 
 class JudgeDetailAPIView(APIView):
@@ -33,7 +28,7 @@ class JudgeDetailAPIView(APIView):
         pk = kwargs.get("pk")
         service = JudgeService(request=request)
         judge = service.get_judge_detail(pk=pk)
-        return Response(judge, status=status.HTTP_200_OK)
+        return judge
 
 
 class TeacherListAPIView(APIView):
@@ -44,9 +39,7 @@ class TeacherListAPIView(APIView):
     def get(self, request, *args, **kwargs):
         service = TeacherService(request=request)
         teachers = service.get_teachers_list()
-        return Response(
-            get_paginated_response(teachers, **kwargs), status=status.HTTP_200_OK
-        )
+        return teachers
 
 
 class TeacherDetailAPIView(APIView):
@@ -58,7 +51,7 @@ class TeacherDetailAPIView(APIView):
         pk = kwargs.get("pk")
         service = TeacherService(request=request)
         teacher = service.get_teacher_detail(pk=pk)
-        return Response(teacher, status=status.HTTP_200_OK)
+        return teacher
 
 
 class StudentListAPIView(APIView):
@@ -83,9 +76,7 @@ class StudentListAPIView(APIView):
     def get(self, request, *args, **kwargs):
         service = StudentService(request=request)
         students = service.get_students_list()
-        return Response(
-            get_paginated_response(students, **kwargs), status=status.HTTP_200_OK
-        )
+        return students
 
 
 class StudentDetailAPIView(APIView):
@@ -97,4 +88,4 @@ class StudentDetailAPIView(APIView):
         pk = kwargs.get("pk")
         service = StudentService(request=request)
         student = service.get_student_detail(pk=pk)
-        return Response(student, status=status.HTTP_200_OK)
+        return student
