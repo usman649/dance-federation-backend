@@ -13,23 +13,21 @@ from apps.users.models import (
 
 @admin.register(Judge)
 class JudgeAdmin(admin.ModelAdmin):
-    list_display = ["id", "full_name", "city", "status"]
+    list_display = ["id", "full_name"]
     search_fields = ["id", "full_name"]
-    list_filter = ["city", "status"]
 
 
 @admin.register(Teacher)
 class TeacherAdmin(admin.ModelAdmin):
-    list_display = ["id", "full_name", "city", "status"]
+    list_display = ["id", "full_name"]
     search_fields = ["id", "full_name"]
-    list_filter = ["city", "status"]
 
 
 @admin.register(Student)
 class StudentAdmin(admin.ModelAdmin):
-    list_display = ["id", "full_name", "city", "status"]
+    list_display = ["id", "full_name", "city"]
     search_fields = ["id", "full_name"]
-    list_filter = ["city", "status", "gender", "club"]
+    list_filter = ["city", "club"]
 
 
 @admin.register(City)

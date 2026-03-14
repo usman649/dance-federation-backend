@@ -15,4 +15,3 @@ class ClubApiView(APIView):
         service = ClubService(request=request)
         clubs = service.get_club_list()
         return Response(clubs, status=status.HTTP_200_OK)
-

@@ -6,14 +6,13 @@ from apps.core.api.v1.serializers.contact import ContactMessageSerializer
 from apps.core.api.v1.services.contact import ContactMessageService
 
 
-
 class ContactMessageAPIView(APIView):
     @swagger_auto_schema(
         tags=["Contact"],
         operation_description="Contact message",
         request_body=ContactMessageSerializer,
     )
-    def post(self,request, *args, **kwargs):
+    def post(self, request, *args, **kwargs):
         service = ContactMessageService(request=request)
         message = service.create_message()
         return Response(message, status=status.HTTP_201_CREATED)
@@ -22,7 +21,7 @@ class ContactMessageAPIView(APIView):
         tags=["Contact"],
         operation_description="Contact",
     )
-    def get(self,request, *args, **kwargs):
+    def get(self, request, *args, **kwargs):
         service = ContactMessageService(request=request)
         message = service.get_contact()
         return Response(message, status=status.HTTP_201_CREATED)
