@@ -7,7 +7,6 @@ from apps.users.models import (
     Branch,
     SocialMedia,
     Class,
-    Club,
 )
 
 
@@ -51,11 +50,5 @@ class SocialMediaAdmin(admin.ModelAdmin):
 
 @admin.register(Class)
 class ClassAdmin(admin.ModelAdmin):
-    list_display = ["id", "name"]
-    search_fields = ["id", "name"]
-
-
-@admin.register(Club)
-class ClubAdmin(admin.ModelAdmin):
     list_display = ["id", "name"]
     search_fields = ["id", "name"]

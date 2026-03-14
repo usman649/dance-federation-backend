@@ -1,11 +1,10 @@
-from apps.core.models import AboutUs, Management, History
+from apps.core.models import AboutUs, Management, History, Club
 from apps.core.api.v1.serializers.about_us import (
     AboutUsSerializer,
     ManagementSerializer,
     HistorySerializer,
 )
 from apps.users.models import (
-    Club,
     Student,
 )
 
