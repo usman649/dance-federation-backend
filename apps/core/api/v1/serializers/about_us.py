@@ -1,4 +1,4 @@
-from apps.core.models import AboutUs, Management, History
+from apps.core.models import AboutUs, Management, History, Goal
 from rest_framework import serializers
 
 
@@ -17,4 +17,10 @@ class HistorySerializer(serializers.ModelSerializer):
 class AboutUsSerializer(serializers.ModelSerializer):
     class Meta:
         model = AboutUs
+        fields = ["id", "name", "description"]
+
+
+class GoalSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Goal
         fields = ["id", "name", "description"]

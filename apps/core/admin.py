@@ -9,6 +9,7 @@ from apps.core.models import (
     Management,
     History,
     Club,
+    Goal,
 )
 
 
@@ -54,5 +55,11 @@ class HistoryAdmin(admin.ModelAdmin):
 
 @admin.register(Club)
 class ClubAdmin(admin.ModelAdmin):
+    list_display = ("id", "name")
+    list_filter = ("id", "name")
+
+
+@admin.register(Goal)
+class GoalAdmin(admin.ModelAdmin):
     list_display = ("id", "name")
     list_filter = ("id", "name")
