@@ -5,17 +5,19 @@ from rest_framework.response import Response
 from apps.core.services import BaseResponse
 from apps.news.models import (
     News,
-    Gallery,
+    NewsGallery,
 )
 from apps.news.api.v1.serializers.news import (
     NewsSerializer,
     NewsDetailSerializer,
-    GallerySerializer,
+    NewsGallerySerializer,
 )
 from apps.core.exceptions import ObjectNotFoundException
 
 
 class NewsService(BaseResponse):
+    response_serializer_class = NewsSerializer
+
     def __init__(self, request):
         self.request = request
 
@@ -44,6 +46,8 @@ class NewsService(BaseResponse):
 
 
 class NewsDetailService(BaseResponse):
+    response_serializer_class = NewsDetailSerializer
+
     def __init__(self, request):
         self.request = request
 
@@ -69,12 +73,14 @@ class NewsDetailService(BaseResponse):
 
 
 class GalleryService(BaseResponse):
+    response_serializer_class = NewsGallerySerializer
+
     def __init__(self, request):
         self.request = request
 
     def get_gallery(self, *args, **kwargs):
-        gallery = Gallery.objects.all()
-        serializer = GallerySerializer(
+        gallery = NewsGallery.objects.all()
+        serializer = NewsGallerySerializer(
             gallery, many=True, context={"request": self.request}
         ).data
         return self.get_paginated_response(serializer, status=status.HTTP_200_OK)

@@ -1,5 +1,5 @@
 from drf_yasg import openapi
-from drf_yasg.utils import swagger_auto_schema
+from apps.core.swagger import auto_schema
 from rest_framework.views import APIView
 from apps.users.api.v1.services.users import (
     JudgeService,
@@ -9,9 +9,24 @@ from apps.users.api.v1.services.users import (
 
 
 class JudgeListAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: JudgeService},
         tags=["Users"],
         operation_description="Judges list",
+        manual_parameters=[
+            openapi.Parameter(
+                name="full_name",
+                in_=openapi.IN_QUERY,
+                description="filter student by name",
+                type=openapi.TYPE_STRING,
+            ),
+            openapi.Parameter(
+                name="age",
+                in_=openapi.IN_QUERY,
+                description="filter student by student id",
+                type=openapi.TYPE_INTEGER,
+            ),
+        ],
     )
     def get(self, request, *args, **kwargs):
         service = JudgeService(request=request)
@@ -20,7 +35,8 @@ class JudgeListAPIView(APIView):
 
 
 class JudgeDetailAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: JudgeService},
         tags=["Users"],
         operation_description="Judges detail",
     )
@@ -32,9 +48,24 @@ class JudgeDetailAPIView(APIView):
 
 
 class TeacherListAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: TeacherService},
         tags=["Users"],
         operation_description="Teacher list",
+        manual_parameters=[
+            openapi.Parameter(
+                name="full_name",
+                in_=openapi.IN_QUERY,
+                description="filter student by name",
+                type=openapi.TYPE_STRING,
+            ),
+            openapi.Parameter(
+                name="age",
+                in_=openapi.IN_QUERY,
+                description="filter student by student id",
+                type=openapi.TYPE_INTEGER,
+            ),
+        ],
     )
     def get(self, request, *args, **kwargs):
         service = TeacherService(request=request)
@@ -43,7 +74,8 @@ class TeacherListAPIView(APIView):
 
 
 class TeacherDetailAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: TeacherService},
         tags=["Users"],
         operation_description="Teacher detail",
     )
@@ -55,7 +87,8 @@ class TeacherDetailAPIView(APIView):
 
 
 class StudentListAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: StudentService},
         tags=["Users"],
         operation_description="Student list",
         manual_parameters=[
@@ -80,7 +113,8 @@ class StudentListAPIView(APIView):
 
 
 class StudentDetailAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: StudentService},
         tags=["Users"],
         operation_description="Student detail",
     )

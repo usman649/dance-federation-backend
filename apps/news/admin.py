@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import News, NewsGallery, Gallery
+from .models import News, NewsGallery
 
 
 class NewsGalleryInline(admin.TabularInline):
@@ -26,8 +26,3 @@ class NewsGalleryAdmin(admin.ModelAdmin):
         "id",
         "news",
     )
-
-
-@admin.register(Gallery)
-class GalleryAdmin(admin.ModelAdmin):
-    list_display = ("id",)

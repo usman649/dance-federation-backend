@@ -4,12 +4,13 @@ from apps.news.api.v1.services.news import (
     NewsDetailService,
     GalleryService,
 )
-from drf_yasg.utils import swagger_auto_schema
 from drf_yasg import openapi
+from apps.core.swagger import auto_schema
 
 
 class NewsListAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: NewsService},
         tags=["News"],
         operation_description="News list",
         manual_parameters=[
@@ -28,7 +29,8 @@ class NewsListAPIView(APIView):
 
 
 class NewsDetailAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: NewsDetailService},
         tags=["News"],
         operation_description="News detail",
     )
@@ -40,7 +42,8 @@ class NewsDetailAPIView(APIView):
 
 
 class GalleryListAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: GalleryService},
         tags=["Gallery"],
         operation_description="Gallery list",
     )

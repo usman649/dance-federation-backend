@@ -1,11 +1,11 @@
 from rest_framework.views import APIView
-from drf_yasg.utils import swagger_auto_schema
-
+from apps.core.swagger import auto_schema
 from apps.core.api.v1.services.clubs import ClubService
 
 
 class ClubAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: ClubService},
         tags=["Clubs"],
         operation_description="Club List",
     )

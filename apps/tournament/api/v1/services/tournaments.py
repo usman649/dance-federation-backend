@@ -1,4 +1,7 @@
+from rest_framework import status
+
 from apps.core.exceptions import ObjectNotFoundException
+from apps.core.services import BaseResponse
 from apps.tournament.models import Round, Tournament, TournamentGroup
 from apps.tournament.api.v1.serializers.tournaments import (
     TournamentDetailSerializer,
@@ -8,7 +11,9 @@ from apps.tournament.api.v1.serializers.tournaments import (
 )
 
 
-class TournamentService:
+class TournamentService(BaseResponse):
+    response_serializer_class = TournamentDetailSerializer
+
     def __init__(self, request):
         self.request = request
 
@@ -16,8 +21,8 @@ class TournamentService:
         tournaments = Tournament.objects.all()
         serializer = TournamentListSerializer(
             tournaments, many=True, context={"request": self.request}
-        )
-        return serializer.data
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
 
     def get_tournamnet(self, id):
         tournament = Tournament.objects.filter(id=id).first()
@@ -26,11 +31,13 @@ class TournamentService:
 
         serializer = TournamentDetailSerializer(
             tournament, context={"request": self.request}
-        )
-        return serializer.data
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
 
 
-class TournamentGroupService:
+class TournamentGroupService(BaseResponse):
+    response_serializer_class = TournamentGroupDetailSerializer
+
     def __init__(self, request):
         self.request = request
 
@@ -41,11 +48,13 @@ class TournamentGroupService:
 
         serializer = TournamentGroupDetailSerializer(
             group, context={"request": self.request}
-        )
-        return serializer.data
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
 
 
-class RoundService:
+class RoundService(BaseResponse):
+    response_serializer_class = RoundDetailSerializer
+
     def __init__(self, request):
         self.request = request
 
@@ -54,5 +63,7 @@ class RoundService:
         if not round:
             raise ObjectNotFoundException("Round group not found")
 
-        serializer = RoundDetailSerializer(round, context={"request": self.request})
-        return serializer.data
+        serializer = RoundDetailSerializer(
+            round, context={"request": self.request}
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)

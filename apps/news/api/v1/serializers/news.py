@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from apps.news.models import News, NewsGallery, Gallery
+from apps.news.models import News, NewsGallery
 
 
 class NewsGallerySerializer(serializers.ModelSerializer):
@@ -31,9 +31,3 @@ class NewsDetailSerializer(serializers.ModelSerializer):
             "gallery",
             "recommendation",
         ]
-
-
-class GallerySerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Gallery
-        fields = ["id", "image"]

@@ -2,7 +2,7 @@ from rest_framework import status
 
 from apps.core.exceptions import ObjectNotFoundException
 from apps.core.services import BaseResponse
-from apps.users.api.v1.filters.users import StudentDetailFilter
+from apps.users.api.v1.filters.users import JudgeFilter, TeacherFilter, StudentFilter
 from apps.users.api.v1.serializers.users import (
     JudgeSerializer,
     TeacherSerializer,
@@ -12,11 +12,14 @@ from apps.users.models import Judge, Teacher, Student
 
 
 class JudgeService(BaseResponse):
+    response_serializer_class = JudgeSerializer
+
     def __init__(self, request):
         self.request = request
 
     def get_judges_list(self, *args, **kwargs):
-        judges = Judge.objects.all()
+        judge = Judge.objects.all()
+        judges = JudgeFilter(self.request.query_params, queryset=judge).qs
         serializer = JudgeSerializer(
             judges, many=True, context={"request": self.request}
         ).data
@@ -33,11 +36,14 @@ class JudgeService(BaseResponse):
 
 
 class TeacherService(BaseResponse):
+    response_serializer_class = TeacherSerializer
+
     def __init__(self, request):
         self.request = request
 
     def get_teachers_list(self, *args, **kwargs):
-        teachers = Teacher.objects.all()
+        teacher = Teacher.objects.all()
+        teachers = TeacherFilter(self.request.query_params, queryset=teacher).qs
         serializer = TeacherSerializer(
             teachers, many=True, context={"request": self.request}
         ).data
@@ -54,12 +60,14 @@ class TeacherService(BaseResponse):
 
 
 class StudentService(BaseResponse):
+    response_serializer_class = StudentSerializer
+
     def __init__(self, request):
         self.request = request
 
     def get_students_list(self, *args, **kwargs):
         students = Student.objects.all()
-        student = StudentDetailFilter(self.request.query_params, queryset=students).qs
+        student = StudentFilter(self.request.query_params, queryset=students).qs
         serializer = StudentSerializer(
             student, many=True, context={"request": self.request}
         ).data

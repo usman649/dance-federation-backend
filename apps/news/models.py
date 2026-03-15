@@ -29,10 +29,3 @@ class NewsGallery(CreatedUpdatedAbstractModel):
 
     class Meta:
         ordering = ["-created_at"]
-
-
-class Gallery(CreatedUpdatedAbstractModel):
-    image = models.ImageField(upload_to="gallery")
-
-    def __int__(self):
-        return self.id
