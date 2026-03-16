@@ -38,4 +38,4 @@ class OfficialService(BaseResponse):
         serializer = OfficialSerializer(
             officials, many=True, context={"request": self.request}
         ).data
-        return self.get_response(serializer, **kwargs, status=status.HTTP_200_OK)
+        return self.get_response(serializer, status=status.HTTP_200_OK)
