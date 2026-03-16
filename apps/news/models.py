@@ -1,6 +1,7 @@
 from django.db import models
 from ..abstraction.base_model import CreatedUpdatedAbstractModel
 from django.utils.translation import gettext_lazy as _
+from ckeditor.fields import RichTextField
 
 
 class News(CreatedUpdatedAbstractModel):
@@ -9,7 +10,7 @@ class News(CreatedUpdatedAbstractModel):
         PREVIEWS = "previews", _("Previews")
 
     name = models.CharField(max_length=255)
-    description = models.TextField(blank=True, null=True)
+    description = RichTextField(null=True)
     image = models.ImageField(upload_to="news", blank=True, null=True)
     category = models.CharField(choices=Category.choices, default=Category.NEWS)
     link = models.URLField(blank=True, null=True)
