@@ -1,10 +1,9 @@
 from rest_framework import status
 
-from apps.core.models import AboutUs, Management, History
+from apps.core.models import AboutUs, Management
 from apps.core.api.v1.serializers.about_us import (
     AboutUsSerializer,
     ManagementSerializer,
-    HistorySerializer,
     GoalSerializer,
 )
 from apps.core.services import BaseResponse
@@ -42,20 +41,6 @@ class ManagementService(BaseResponse):
             management,
             context={"request": self.request},
             many=True,
-        ).data
-        return self.get_response(serializer, status=status.HTTP_200_OK)
-
-
-class HistoryService(BaseResponse):
-    response_serializer_class = HistorySerializer
-
-    def __init__(self, request):
-        self.request = request
-
-    def get_history(self, *args, **kwargs):
-        history = History.objects.all()
-        serializer = HistorySerializer(
-            history, many=True, context={"request": self.request}
         ).data
         return self.get_response(serializer, status=status.HTTP_200_OK)
 

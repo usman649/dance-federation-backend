@@ -7,10 +7,10 @@ from apps.core.models import (
     Announcement,
     AboutUs,
     Management,
-    History,
     Club,
     Goal,
     Official,
+    City,
 )
 
 
@@ -47,13 +47,6 @@ class ManagementAdmin(admin.ModelAdmin):
     search_fields = ("id", "name", "job_title")
 
 
-@admin.register(History)
-class HistoryAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "description")
-    list_filter = ("id", "name", "description")
-    search_fields = ("id", "name", "description")
-
-
 @admin.register(Club)
 class ClubAdmin(admin.ModelAdmin):
     list_display = ("id", "name")
@@ -71,3 +64,9 @@ class OfficialAdmin(admin.ModelAdmin):
     list_display = ("id", "full_name", "phone_number", "email", "job_title")
     list_filter = ("id", "full_name", "phone_number", "email", "job_title")
     search_fields = ("id", "full_name", "phone_number", "email", "job_title")
+
+
+@admin.register(City)
+class CityAdmin(admin.ModelAdmin):
+    list_display = ("id", "name")
+    search_fields = ("name",)

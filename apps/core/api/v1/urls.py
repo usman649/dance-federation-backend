@@ -11,8 +11,7 @@ urlpatterns = [
     path("announcements/", AnnouncementAPIView.as_view(), name="announcement"),
     path("about/", views.AboutUsAPIView.as_view(), name="about"),
     path("management/", views.ManagementAPIView.as_view(), name="management"),
-    path("history/", views.HistoryAPIView.as_view(), name="history"),
     path("statistics/", views.StatisticsAPIView.as_view(), name="statistics"),
-    path("goals", views.GoalAPIView.as_view(), name="goals"),
+    path("goals/", views.GoalAPIView.as_view(), name="goals"),
     path("officials/", OfficialAPIView.as_view(), name="officials"),
 ]
