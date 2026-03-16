@@ -112,3 +112,19 @@ class FinalResult(models.Model):
 
     def __str__(self):
         return self.dancer.full_name
+
+
+class File(CreatedUpdatedAbstractModel):
+    tournament = models.ForeignKey(
+        "tournament.Tournament",
+        on_delete=models.CASCADE,
+        related_name="files",
+        null=True,
+    )
+    file = models.FileField(upload_to="tournaments/files")
+
+    def __str__(self):
+        return self.tournament.name if self.tournament else self.file.name
+
+    class Meta:
+        ordering = ["-created_at"]

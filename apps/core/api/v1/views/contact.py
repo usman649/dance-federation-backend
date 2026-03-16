@@ -1,6 +1,7 @@
 from rest_framework.views import APIView
+from drf_yasg.utils import swagger_auto_schema
 from apps.core.api.v1.serializers.contact import ContactMessageSerializer
-from apps.core.api.v1.services.contact import ContactMessageService
+from apps.core.api.v1.services.contact import ContactMessageService, OfficialService
 from apps.core.swagger import auto_schema
 
 
@@ -24,4 +25,16 @@ class ContactMessageAPIView(APIView):
     def get(self, request, *args, **kwargs):
         service = ContactMessageService(request=request)
         message = service.get_contact()
+        return message
+
+
+class OfficialAPIView(APIView):
+    @swagger_auto_schema(
+        services_map={200: OfficialService},
+        tags=["Contact"],
+        operation_description="Official list",
+    )
+    def get(self, request, *args, **kwargs):
+        service = OfficialService(request=request)
+        message = service.get_officials()
         return message
