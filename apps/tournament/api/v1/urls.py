@@ -18,4 +18,8 @@ urlpatterns = [
         name="tournament-group-detail",
     ),
     path("round/<int:id>/", views.RoundResultAPIView.as_view(), name="round-result"),
+    path(
+        "<int:id>/result/",
+        views.TournamentResultAPIView.as_view(),
+    ),
 ]

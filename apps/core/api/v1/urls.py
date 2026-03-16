@@ -2,7 +2,7 @@ from django.urls import path
 from apps.core.api.v1 import views
 
 from apps.core.api.v1.views.clubs import ClubAPIView
-from apps.core.api.v1.views.contact import ContactMessageAPIView
+from apps.core.api.v1.views.contact import ContactMessageAPIView, OfficialAPIView
 from apps.core.api.v1.views.announcements import AnnouncementAPIView
 
 urlpatterns = [
@@ -14,4 +14,5 @@ urlpatterns = [
     path("history/", views.HistoryAPIView.as_view(), name="history"),
     path("statistics/", views.StatisticsAPIView.as_view(), name="statistics"),
     path("goals", views.GoalAPIView.as_view(), name="goals"),
+    path("officials/", OfficialAPIView.as_view(), name="officials"),
 ]

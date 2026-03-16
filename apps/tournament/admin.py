@@ -9,6 +9,7 @@ from apps.tournament.models import (
     JudgePanel,
     City,
     Programm,
+    File,
 )
 
 
@@ -74,3 +75,10 @@ class CityAdmin(admin.ModelAdmin):
 class ProgrammAdmin(admin.ModelAdmin):
     list_display = ("id", "name")
     search_fields = ("name",)
+
+
+@admin.register(File)
+class FileAdmin(admin.ModelAdmin):
+    list_display = ("id", "tournament", "file")
+    list_filter = ("tournament", "file")
+    search_fields = ("tournament", "file")
