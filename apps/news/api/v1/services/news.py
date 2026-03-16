@@ -26,7 +26,7 @@ class NewsService(BaseResponse):
         category = self.request.query_params.get("category")
         news_queryset = News.objects.all()
 
-        if category in [News.Category.NEWS, News.Category.PREVIEWS]:
+        if category in [News.Category.NEWS, News.Category.ANNOUNCEMENTS]:
             news_queryset = news_queryset.filter(category=category)
         today = timezone.now().date()
         new_queryset = news_queryset.filter(created_at__date=today).order_by(
