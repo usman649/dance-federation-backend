@@ -11,10 +11,11 @@ class ClubService(BaseResponse):
         self.request = request
 
     def get_clubs(self, *args, **kwargs):
+        request = self.request
         clubs = Club.objects.all()
         serializer = ClubSerializer(
             clubs, many=True, context={"request": self.request}
         ).data
         return self.get_paginated_response(
-            serializer, **kwargs, status=status.HTTP_200_OK
+            serializer, request, status=status.HTTP_200_OK
         )
