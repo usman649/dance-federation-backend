@@ -35,8 +35,12 @@ class NewsService(BaseResponse):
         old_queryset = news_queryset.filter(created_at__date__lt=today).order_by(
             "-created_at"
         )
-        new_data = NewsSerializer(new_queryset, many=True).data
-        old_data = NewsSerializer(old_queryset, many=True).data
+        new_data = NewsSerializer(
+            new_queryset, many=True, context={"request": self.request}
+        ).data
+        old_data = NewsSerializer(
+            old_queryset, many=True, context={"request": self.request}
+        ).data
         paginated_response = self.get_paginated_response(old_data, request)
         paginated_data = paginated_response.data
 
