@@ -22,6 +22,7 @@ class NewsService(BaseResponse):
         self.request = request
 
     def get_news_list(self, *args, **kwargs):
+        request = self.request
         category = self.request.query_params.get("category")
         news_queryset = News.objects.all()
 
@@ -36,8 +37,7 @@ class NewsService(BaseResponse):
         )
         new_data = NewsSerializer(new_queryset, many=True).data
         old_data = NewsSerializer(old_queryset, many=True).data
-        page = self.request.query_params.get("page", 1)
-        paginated_response = self.get_paginated_response(old_data, page=page)
+        paginated_response = self.get_paginated_response(old_data, request)
         paginated_data = paginated_response.data
 
         result = {"new_objects": new_data, "old_objects": paginated_data}
@@ -79,8 +79,11 @@ class GalleryService(BaseResponse):
         self.request = request
 
     def get_gallery(self, *args, **kwargs):
+        request = self.request
         gallery = NewsGallery.objects.all()
         serializer = NewsGallerySerializer(
             gallery, many=True, context={"request": self.request}
         ).data
-        return self.get_paginated_response(serializer, status=status.HTTP_200_OK)
+        return self.get_paginated_response(
+            serializer, request, status=status.HTTP_200_OK
+        )

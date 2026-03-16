@@ -18,13 +18,14 @@ class JudgeService(BaseResponse):
         self.request = request
 
     def get_judges_list(self, *args, **kwargs):
+        request = self.request
         judge = Judge.objects.all()
-        judges = JudgeFilter(self.request.query_params, queryset=judge).qs
+        judges = JudgeFilter(request.query_params, queryset=judge).qs
         serializer = JudgeSerializer(
-            judges, many=True, context={"request": self.request}
+            judges, many=True, context={"request": request}
         ).data
         return self.get_paginated_response(
-            serializer, **kwargs, status=status.HTTP_200_OK
+            serializer, request, status=status.HTTP_200_OK
         )
 
     def get_judge_detail(self, pk, *args, **kwargs):
@@ -42,13 +43,14 @@ class TeacherService(BaseResponse):
         self.request = request
 
     def get_teachers_list(self, *args, **kwargs):
+        request = self.request
         teacher = Teacher.objects.all()
-        teachers = TeacherFilter(self.request.query_params, queryset=teacher).qs
+        teachers = TeacherFilter(request.query_params, queryset=teacher).qs
         serializer = TeacherSerializer(
-            teachers, many=True, context={"request": self.request}
+            teachers, many=True, context={"request": request}
         ).data
         return self.get_paginated_response(
-            serializer, **kwargs, status=status.HTTP_200_OK
+            serializer, request, status=status.HTTP_200_OK
         )
 
     def get_teacher_detail(self, pk):
@@ -66,13 +68,14 @@ class StudentService(BaseResponse):
         self.request = request
 
     def get_students_list(self, *args, **kwargs):
+        request = self.request
         students = Student.objects.all()
         student = StudentFilter(self.request.query_params, queryset=students).qs
         serializer = StudentSerializer(
             student, many=True, context={"request": self.request}
         ).data
         return self.get_paginated_response(
-            serializer, **kwargs, status=status.HTTP_200_OK
+            serializer, request, status=status.HTTP_200_OK
         )
 
     def get_student_detail(self, pk, *args, **kwargs):
