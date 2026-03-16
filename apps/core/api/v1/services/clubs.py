@@ -5,6 +5,8 @@ from rest_framework import status
 
 
 class ClubService(BaseResponse):
+    response_serializer_class = ClubSerializer
+
     def __init__(self, request):
         self.request = request
 

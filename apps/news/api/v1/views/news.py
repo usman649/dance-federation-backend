@@ -1,33 +1,36 @@
 from rest_framework.views import APIView
-from apps.news.api.v1.services.news import NewsListService, NewsDetailService
-from drf_yasg.utils import swagger_auto_schema
-from rest_framework.response import Response
+from apps.news.api.v1.services.news import (
+    NewsService,
+    NewsDetailService,
+    GalleryService,
+)
 from drf_yasg import openapi
-from rest_framework import status
+from apps.core.swagger import auto_schema
 
 
 class NewsListAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: NewsService},
         tags=["News"],
         operation_description="News list",
         manual_parameters=[
             openapi.Parameter(
-                name="category_id",
+                name="category",
                 in_=openapi.IN_QUERY,
-                description="Category id",
-                type=openapi.TYPE_INTEGER,
+                description="Category",
+                type=openapi.TYPE_STRING,
             )
         ],
     )
     def get(self, request, *args, **kwargs):
-        category_id = request.query_params.get("category_id")
-        service = NewsListService(request=request)
-        news = service.get_news(category_id=category_id)
-        return Response(news, status=status.HTTP_200_OK)
+        service = NewsService(request=request)
+        news = service.get_news_list()
+        return news
 
 
 class NewsDetailAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: NewsDetailService},
         tags=["News"],
         operation_description="News detail",
     )
@@ -35,4 +38,16 @@ class NewsDetailAPIView(APIView):
         pk = kwargs.get("pk")
         service = NewsDetailService(request=request)
         news_detail = service.get_news_detail(pk=pk)
-        return Response(news_detail, status=status.HTTP_200_OK)
+        return news_detail
+
+
+class GalleryListAPIView(APIView):
+    @auto_schema(
+        services_map={200: GalleryService},
+        tags=["Gallery"],
+        operation_description="Gallery list",
+    )
+    def get(self, request, *args, **kwargs):
+        service = GalleryService(request=request)
+        gallery = service.get_gallery()
+        return gallery

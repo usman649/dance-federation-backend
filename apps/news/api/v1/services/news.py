@@ -1,27 +1,53 @@
+from django.utils import timezone
+from rest_framework import status
+from rest_framework.response import Response
+
+from apps.core.services import BaseResponse
 from apps.news.models import (
     News,
+    NewsGallery,
 )
 from apps.news.api.v1.serializers.news import (
     NewsSerializer,
     NewsDetailSerializer,
+    NewsGallerySerializer,
 )
 from apps.core.exceptions import ObjectNotFoundException
 
 
-class NewsListService:
+class NewsService(BaseResponse):
+    response_serializer_class = NewsSerializer
+
     def __init__(self, request):
         self.request = request
 
-    def get_news(self, category_id, *args, **kwargs):
-        news = News.objects.all()
-        if category_id:
-            news = news.filter(category_id=category_id)
+    def get_news_list(self, *args, **kwargs):
+        category = self.request.query_params.get("category")
+        news_queryset = News.objects.all()
 
-        serializer = NewsSerializer(news, many=True, context={"request": self.request})
-        return serializer.data
+        if category in [News.Category.NEWS, News.Category.PREVIEWS]:
+            news_queryset = news_queryset.filter(category=category)
+        today = timezone.now().date()
+        new_queryset = news_queryset.filter(created_at__date=today).order_by(
+            "-created_at"
+        )
+        old_queryset = news_queryset.filter(created_at__date__lt=today).order_by(
+            "-created_at"
+        )
+        new_data = NewsSerializer(new_queryset, many=True).data
+        old_data = NewsSerializer(old_queryset, many=True).data
+        page = self.request.query_params.get("page", 1)
+        paginated_response = self.get_paginated_response(old_data, page=page)
+        paginated_data = paginated_response.data
+
+        result = {"new_objects": new_data, "old_objects": paginated_data}
+
+        return Response(result, status=status.HTTP_200_OK)
 
 
-class NewsDetailService:
+class NewsDetailService(BaseResponse):
+    response_serializer_class = NewsDetailSerializer
+
     def __init__(self, request):
         self.request = request
 
@@ -30,7 +56,7 @@ class NewsDetailService:
         if not main_news:
             raise ObjectNotFoundException()
 
-        recommendation = News.objects.filter(category=main_news.category_id).exclude(
+        recommendation = News.objects.filter(category=main_news.category).exclude(
             id=pk
         )[:5]
 
@@ -43,4 +69,18 @@ class NewsDetailService:
 
         result = main_serializer.data
         result["recommendation"] = rec_serializer.data
-        return result
+        return self.get_response(result, status=status.HTTP_200_OK)
+
+
+class GalleryService(BaseResponse):
+    response_serializer_class = NewsGallerySerializer
+
+    def __init__(self, request):
+        self.request = request
+
+    def get_gallery(self, *args, **kwargs):
+        gallery = NewsGallery.objects.all()
+        serializer = NewsGallerySerializer(
+            gallery, many=True, context={"request": self.request}
+        ).data
+        return self.get_paginated_response(serializer, status=status.HTTP_200_OK)
