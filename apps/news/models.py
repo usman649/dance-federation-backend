@@ -19,6 +19,8 @@ class News(CreatedUpdatedAbstractModel):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = "News"
+        verbose_name_plural = "News"
 
 
 class NewsGallery(CreatedUpdatedAbstractModel):
@@ -29,3 +31,5 @@ class NewsGallery(CreatedUpdatedAbstractModel):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = "News Gallery"
+        verbose_name_plural = "News Galleries"

@@ -2,7 +2,6 @@ from rest_framework.views import APIView
 from apps.core.api.v1.services.about_us import (
     AboutUsService,
     ManagementService,
-    HistoryService,
     StatisticsService,
     GoalService,
 )
@@ -31,18 +30,6 @@ class ManagementAPIView(APIView):
         service = ManagementService(request=request)
         management = service.get_management()
         return management
-
-
-class HistoryAPIView(APIView):
-    @auto_schema(
-        services_map={200: HistoryService},
-        tags=["About Us"],
-        operation_summary="History list",
-    )
-    def get(self, request, *args, **kwargs):
-        service = HistoryService(request=request)
-        history = service.get_history()
-        return history
 
 
 class StatisticsAPIView(APIView):

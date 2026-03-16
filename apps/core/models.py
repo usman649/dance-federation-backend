@@ -13,6 +13,10 @@ class ContactMessage(CreatedUpdatedAbstractModel):
     def __str__(self):
         return f"{self.full_name}-{self.email}"
 
+    class Meta:
+        verbose_name = "Contact Message"
+        verbose_name_plural = "Contact Messages"
+
 
 class Contact(CreatedUpdatedAbstractModel):
     address = models.CharField(max_length=123)
@@ -24,6 +28,10 @@ class Contact(CreatedUpdatedAbstractModel):
 
     def __str__(self):
         return self.address
+
+    class Meta:
+        verbose_name = "Contact"
+        verbose_name_plural = "Contact"
 
 
 class Announcement(CreatedUpdatedAbstractModel):
@@ -47,6 +55,8 @@ class AboutUs(CreatedUpdatedAbstractModel):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = "About Us"
+        verbose_name_plural = "About Us"
 
 
 class Management(CreatedUpdatedAbstractModel):
@@ -59,18 +69,8 @@ class Management(CreatedUpdatedAbstractModel):
 
     class Meta:
         ordering = ["-created_at"]
-
-
-class History(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=255)
-    description = models.TextField(blank=True, null=True)
-    image = models.ImageField(upload_to="history", blank=True, null=True)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        ordering = ["-created_at"]
+        verbose_name = "Management"
+        verbose_name_plural = "Management"
 
 
 class Club(CreatedUpdatedAbstractModel):

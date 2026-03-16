@@ -1,11 +1,9 @@
 from apps.core.exceptions import ObjectNotFoundException
-from apps.tournament.models import Round, Tournament, TournamentGroup, File
+from apps.tournament.models import Tournament, File
 from apps.core.services import BaseResponse
 from apps.tournament.api.v1.serializers.tournaments import (
     TournamentDetailSerializer,
     TournamentListSerializer,
-    TournamentGroupDetailSerializer,
-    RoundDetailSerializer,
     FileSerializer,
 )
 from rest_framework import status
@@ -31,40 +29,6 @@ class TournamentService(BaseResponse):
 
         serializer = TournamentDetailSerializer(
             tournament, context={"request": self.request}
-        ).data
-        return self.get_response(serializer, status=status.HTTP_200_OK)
-
-
-class TournamentGroupService(BaseResponse):
-    response_serializer_class = TournamentGroupDetailSerializer
-
-    def __init__(self, request):
-        self.request = request
-
-    def get_tournamnet_group(self, id):
-        group = TournamentGroup.objects.filter(id=id).first()
-        if not group:
-            raise ObjectNotFoundException("Tournament group not found")
-
-        serializer = TournamentGroupDetailSerializer(
-            group, context={"request": self.request}
-        ).data
-        return self.get_response(serializer, status=status.HTTP_200_OK)
-
-
-class RoundService(BaseResponse):
-    response_serializer_class = RoundDetailSerializer
-
-    def __init__(self, request):
-        self.request = request
-
-    def get_round(self, id):
-        round = Round.objects.filter(id=id).first()
-        if not round:
-            raise ObjectNotFoundException("Round group not found")
-
-        serializer = RoundDetailSerializer(
-            round, context={"request": self.request}
         ).data
         return self.get_response(serializer, status=status.HTTP_200_OK)
 

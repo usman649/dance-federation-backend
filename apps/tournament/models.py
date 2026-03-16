@@ -8,6 +8,10 @@ class City(CreatedUpdatedAbstractModel):
     def __str__(self):
         return self.name
 
+    class Meta:
+        verbose_name = "City"
+        verbose_name_plural = "Cities"
+
 
 class Tournament(CreatedUpdatedAbstractModel):
     date = models.DateField()
@@ -45,12 +49,20 @@ class Category(CreatedUpdatedAbstractModel):
     def __str__(self):
         return self.name
 
+    class Meta:
+        verbose_name = "Category"
+        verbose_name_plural = "Categories"
+
 
 class Programm(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=255)
 
     def __str__(self):
         return self.name
+
+    class Meta:
+        verbose_name = "Program"
+        verbose_name_plural = "Programmes"
 
 
 class JudgePanel(CreatedUpdatedAbstractModel):
