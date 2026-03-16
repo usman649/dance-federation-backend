@@ -7,7 +7,7 @@ from ckeditor.fields import RichTextField
 class News(CreatedUpdatedAbstractModel):
     class Category(models.TextChoices):
         NEWS = "news", _("News")
-        PREVIEWS = "previews", _("Previews")
+        ANNOUNCEMENTS = "announcements", _("Announcements")
 
     name = models.CharField(max_length=255)
     description = RichTextField(null=True)
