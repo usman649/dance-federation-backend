@@ -2,18 +2,15 @@ from apps.abstraction.base_model import CreatedUpdatedAbstractModel
 from django.db import models
 
 
-class City(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=50)
-
-    def __str__(self):
-        return self.name
-
-
 class Class(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=50)
 
     def __str__(self):
         return self.name
+
+    class Meta:
+        verbose_name = "Class"
+        verbose_name_plural = "Classes"
 
 
 class SocialMedia(CreatedUpdatedAbstractModel):
@@ -63,7 +60,7 @@ class Student(CreatedUpdatedAbstractModel):
     classes = models.ForeignKey(Class, on_delete=models.SET_NULL, null=True)
     club = models.ForeignKey("core.Club", on_delete=models.SET_NULL, null=True)
     teacher = models.ForeignKey(Teacher, on_delete=models.SET_NULL, null=True)
-    city = models.ForeignKey(City, on_delete=models.SET_NULL, null=True)
+    city = models.ForeignKey("core.City", on_delete=models.SET_NULL, null=True)
 
     def __str__(self):
         return f"{self.full_name} - {self.club} - {self.classes}"

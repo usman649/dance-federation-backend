@@ -29,10 +29,6 @@ class Contact(CreatedUpdatedAbstractModel):
     def __str__(self):
         return self.address
 
-    class Meta:
-        verbose_name = "Contact"
-        verbose_name_plural = "Contact"
-
 
 class Announcement(CreatedUpdatedAbstractModel):
     image = models.ImageField(upload_to="users/tournament")
@@ -70,7 +66,7 @@ class Management(CreatedUpdatedAbstractModel):
     class Meta:
         ordering = ["-created_at"]
         verbose_name = "Management"
-        verbose_name_plural = "Management"
+        verbose_name_plural = "Managements"
 
 
 class Club(CreatedUpdatedAbstractModel):
@@ -113,3 +109,14 @@ class Official(CreatedUpdatedAbstractModel):
 
     class Meta:
         ordering = ["-created_at"]
+
+
+class City(CreatedUpdatedAbstractModel):
+    name = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "City"
+        verbose_name_plural = "Cities"
