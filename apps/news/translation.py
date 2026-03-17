@@ -6,7 +6,6 @@ class NewsTranslationOptions(TranslationOptions):
     fields = (
         "name",
         "description",
-        "category",
     )
 
 

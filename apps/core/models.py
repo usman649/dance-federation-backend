@@ -120,3 +120,12 @@ class City(CreatedUpdatedAbstractModel):
     class Meta:
         verbose_name = "City"
         verbose_name_plural = "Cities"
+
+
+class Document(CreatedUpdatedAbstractModel):
+    charter = models.FileField(upload_to="documents/", null=True)
+    regulations = models.FileField(upload_to="documents/", null=True)
+    minutes = models.FileField(upload_to="documents/", null=True)
+
+    class Meta:
+        ordering = ["-created_at"]
