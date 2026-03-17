@@ -5,6 +5,7 @@ from apps.tournament.models import (
     Category,
     Programm,
     Round,
+    File,
 )
 
 
@@ -41,3 +42,10 @@ class RoundTranslationOptions(TranslationOptions):
 
 
 translator.register(Round, RoundTranslationOptions)
+
+
+class FileTranslationOptions(TranslationOptions):
+    fields = ("name",)
+
+
+translator.register(File, FileTranslationOptions)

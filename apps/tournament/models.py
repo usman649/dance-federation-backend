@@ -116,6 +116,7 @@ class FinalResult(models.Model):
 
 
 class File(CreatedUpdatedAbstractModel):
+    name = models.CharField(max_length=150, null=True)
     tournament = models.ForeignKey(
         "tournament.Tournament",
         on_delete=models.CASCADE,

@@ -174,6 +174,7 @@ class FileSerializer(serializers.ModelSerializer):
         model = File
         fields = [
             "id",
+            "name",
             "tournament",
             "file",
         ]
