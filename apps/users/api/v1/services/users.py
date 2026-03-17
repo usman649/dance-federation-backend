@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from rest_framework import status
 
 from apps.core.exceptions import ObjectNotFoundException
@@ -35,6 +37,18 @@ class JudgeService(BaseResponse):
         serializer = JudgeSerializer(judge, context={"request": self.request}).data
         return self.get_response(serializer, status=status.HTTP_200_OK)
 
+    def get_jadges_age(self, *args, **kwargs):
+        current_year = datetime.now().year
+        years = (
+            Judge.objects.values_list("birthdate__year", flat=True)
+            .distinct()
+            .order_by("-birthdate__year")
+        )
+        ages = []
+        for year in years:
+            ages.append(current_year - year)
+        return self.get_response(ages)
+
 
 class TeacherService(BaseResponse):
     response_serializer_class = TeacherSerializer
@@ -60,6 +74,18 @@ class TeacherService(BaseResponse):
         serializer = TeacherSerializer(teacher, context={"request": self.request}).data
         return self.get_response(serializer, status=status.HTTP_200_OK)
 
+    def get_teachers_age(self, *args, **kwargs):
+        current_year = datetime.now().year
+        years = (
+            Teacher.objects.values_list("birthdate__year", flat=True)
+            .distinct()
+            .order_by("-birthdate__year")
+        )
+        ages = []
+        for year in years:
+            ages.append(current_year - year)
+        return self.get_response(ages)
+
 
 class StudentService(BaseResponse):
     response_serializer_class = StudentSerializer
@@ -84,3 +110,15 @@ class StudentService(BaseResponse):
             raise ObjectNotFoundException()
         serializer = StudentSerializer(student, context={"request": self.request}).data
         return self.get_response(serializer, status=status.HTTP_200_OK)
+
+    def get_students_age(self, *args, **kwargs):
+        current_year = datetime.now().year
+        years = (
+            Student.objects.values_list("birthdate__year", flat=True)
+            .distinct()
+            .order_by("-birthdate__year")
+        )
+        ages = []
+        for year in years:
+            ages.append(current_year - year)
+        return self.get_response(ages)
