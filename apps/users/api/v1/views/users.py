@@ -8,10 +8,10 @@ from apps.users.api.v1.services.users import (
     TeacherService,
     StudentService,
 )
-from apps.users.models import Judge
+from apps.users.models import Judge, Teacher, Student
 
 
-def get_current_ages():
+def get_current_judges_age():
     current_year = datetime.now().year
     years = (
         Judge.objects.values_list("birthdate__year", flat=True)
@@ -41,7 +41,7 @@ class JudgeListAPIView(APIView):
                 in_=openapi.IN_QUERY,
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
-                enum=get_current_ages(),
+                enum=get_current_judges_age(),
             ),
         ],
     )
@@ -64,6 +64,19 @@ class JudgeDetailAPIView(APIView):
         return judge
 
 
+def get_current_teachers_age():
+    current_year = datetime.now().year
+    years = (
+        Teacher.objects.values_list("birthdate__year", flat=True)
+        .distinct()
+        .order_by("-birthdate__year")
+    )
+    ages = []
+    for year in years:
+        ages.append(current_year - year)
+    return ages
+
+
 class TeacherListAPIView(APIView):
     @auto_schema(
         services_map={200: TeacherService},
@@ -81,7 +94,7 @@ class TeacherListAPIView(APIView):
                 in_=openapi.IN_QUERY,
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
-                enum=get_current_ages(),
+                enum=get_current_teachers_age(),
             ),
         ],
     )
@@ -104,6 +117,19 @@ class TeacherDetailAPIView(APIView):
         return teacher
 
 
+def get_current_students_age():
+    current_year = datetime.now().year
+    years = (
+        Student.objects.values_list("birthdate__year", flat=True)
+        .distinct()
+        .order_by("-birthdate__year")
+    )
+    ages = []
+    for year in years:
+        ages.append(current_year - year)
+    return ages
+
+
 class StudentListAPIView(APIView):
     @auto_schema(
         services_map={200: StudentService},
@@ -121,7 +147,7 @@ class StudentListAPIView(APIView):
                 in_=openapi.IN_QUERY,
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
-                enum=get_current_ages(),
+                enum=get_current_students_age(),
             ),
         ],
     )
