@@ -11,6 +11,7 @@ from apps.core.models import (
     Goal,
     Official,
     City,
+    Document,
 )
 
 
@@ -70,3 +71,9 @@ class OfficialAdmin(admin.ModelAdmin):
 class CityAdmin(admin.ModelAdmin):
     list_display = ("id", "name")
     search_fields = ("name",)
+
+
+@admin.register(Document)
+class DocumentAdmin(admin.ModelAdmin):
+    list_display = ("id", "charter", "regulations", "minutes")
+    search_fields = ("id", "charter", "regulations", "minutes")

@@ -4,6 +4,7 @@ from apps.core.api.v1.services.about_us import (
     ManagementService,
     StatisticsService,
     GoalService,
+    DocumentService,
 )
 from apps.core.swagger import auto_schema
 
@@ -54,3 +55,15 @@ class GoalAPIView(APIView):
         service = GoalService(request=request)
         goals = service.get_goals()
         return goals
+
+
+class DocumentAPIView(APIView):
+    @auto_schema(
+        services_map={200: DocumentService},
+        tags=["About Us"],
+        operation_summary="Document list",
+    )
+    def get(self, request, *args, **kwargs):
+        service = DocumentService(request=request)
+        documents = service.get_documents()
+        return documents

@@ -5,12 +5,13 @@ from apps.core.api.v1.serializers.about_us import (
     AboutUsSerializer,
     ManagementSerializer,
     GoalSerializer,
+    DocumentSerializer,
 )
 from apps.core.services import BaseResponse
 from apps.users.models import (
     Student,
 )
-from apps.core.models import Club, Goal
+from apps.core.models import Club, Goal, Document
 from apps.tournament.models import Tournament
 
 
@@ -67,5 +68,19 @@ class GoalService(BaseResponse):
         goals = Goal.objects.all()
         serializer = GoalSerializer(
             goals, many=True, context={"request": self.request}
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
+
+
+class DocumentService(BaseResponse):
+    response_serializer_class = DocumentSerializer
+
+    def __init__(self, request):
+        self.request = request
+
+    def get_documents(self, *args, **kwargs):
+        documents = Document.objects.all()
+        serializer = DocumentSerializer(
+            documents, many=True, context={"request": self.request}
         ).data
         return self.get_response(serializer, status=status.HTTP_200_OK)
