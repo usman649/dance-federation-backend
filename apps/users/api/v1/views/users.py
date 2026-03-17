@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from drf_yasg import openapi
 from apps.core.swagger import auto_schema
 from rest_framework.views import APIView
@@ -6,6 +8,20 @@ from apps.users.api.v1.services.users import (
     TeacherService,
     StudentService,
 )
+from apps.users.models import Judge
+
+
+def get_current_ages():
+    current_year = datetime.now().year
+    years = (
+        Judge.objects.values_list("birthdate__year", flat=True)
+        .distinct()
+        .order_by("-birthdate__year")
+    )
+    ages = []
+    for year in years:
+        ages.append(current_year - year)
+    return ages
 
 
 class JudgeListAPIView(APIView):
@@ -25,6 +41,7 @@ class JudgeListAPIView(APIView):
                 in_=openapi.IN_QUERY,
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
+                enum=get_current_ages(),
             ),
         ],
     )
@@ -64,6 +81,7 @@ class TeacherListAPIView(APIView):
                 in_=openapi.IN_QUERY,
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
+                enum=get_current_ages(),
             ),
         ],
     )
@@ -103,6 +121,7 @@ class StudentListAPIView(APIView):
                 in_=openapi.IN_QUERY,
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
+                enum=get_current_ages(),
             ),
         ],
     )
