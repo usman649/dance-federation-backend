@@ -34,7 +34,7 @@ class TournamentService(BaseResponse):
 
 
 class TournamentResultService(BaseResponse):
-    response_serializer_class = TournamentDetailSerializer
+    response_serializer_class = FileSerializer
 
     def __init__(self, request):
         self.request = request
