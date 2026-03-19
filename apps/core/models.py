@@ -46,6 +46,8 @@ class Management(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=255)
     job_title = models.CharField(max_length=255)
     image = models.ImageField(upload_to="management", blank=True, null=True)
+    phone_number = models.CharField(max_length=14, blank=True, null=True)
+    email = models.EmailField(null=True)
 
     def __str__(self):
         return self.name

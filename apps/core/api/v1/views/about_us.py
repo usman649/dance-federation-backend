@@ -54,3 +54,15 @@ class DocumentAPIView(APIView):
         service = DocumentService(request=request)
         documents = service.get_documents()
         return documents
+
+
+class ManagementDetailAPIView(APIView):
+    @auto_schema(
+        services_map={200: ManagementService},
+        tags=["About Us"],
+        operation_summary="Management detail list",
+    )
+    def get(self, request, *args, **kwargs):
+        service = ManagementService(request=request)
+        management = service.get_management_detail(pk=kwargs.get("pk"))
+        return management

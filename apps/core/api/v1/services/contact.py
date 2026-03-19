@@ -6,6 +6,7 @@ from apps.core.api.v1.serializers.contact import (
 from apps.core.models import Contact, Official
 from apps.core.services import BaseResponse
 from rest_framework import status
+from apps.core.exceptions import ObjectNotFoundException
 
 
 class ContactMessageService(BaseResponse):
@@ -37,5 +38,14 @@ class OfficialService(BaseResponse):
         officials = Official.objects.all()
         serializer = OfficialSerializer(
             officials, many=True, context={"request": self.request}
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
+
+    def get_official_detail(self, pk, *args, **kwargs):
+        official = Official.objects.filter(id=pk).first()
+        if not official:
+            raise ObjectNotFoundException()
+        serializer = OfficialSerializer(
+            official, context={"request": self.request}
         ).data
         return self.get_response(serializer, status=status.HTTP_200_OK)

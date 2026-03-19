@@ -37,3 +37,15 @@ class OfficialAPIView(APIView):
         service = OfficialService(request=request)
         message = service.get_officials()
         return message
+
+
+class OfficialDetailAPIView(APIView):
+    @auto_schema(
+        services_map={200: OfficialService},
+        tags=["Contact"],
+        operation_description="Official detail",
+    )
+    def get(self, request, *args, **kwargs):
+        service = OfficialService(request=request)
+        message = service.get_official_detail(pk=kwargs.get("pk"))
+        return message
