@@ -5,6 +5,7 @@ from apps.core.api.v1.serializers.about_us import (
     ManagementSerializer,
     GoalSerializer,
     DocumentSerializer,
+    ManagementDetailSerializer,
 )
 from apps.core.services import BaseResponse
 from apps.users.models import (
@@ -12,6 +13,7 @@ from apps.users.models import (
 )
 from apps.core.models import Club, Goal, Document
 from apps.tournament.models import Tournament
+from apps.core.exceptions import ObjectNotFoundException
 
 
 class ManagementService(BaseResponse):
@@ -26,6 +28,15 @@ class ManagementService(BaseResponse):
             management,
             context={"request": self.request},
             many=True,
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
+
+    def get_management_detail(self, pk, *args, **kwargs):
+        management = Management.objects.filter(id=pk).first()
+        if not management:
+            raise ObjectNotFoundException()
+        serializer = ManagementDetailSerializer(
+            management, context={"request": self.request}
         ).data
         return self.get_response(serializer, status=status.HTTP_200_OK)
 
