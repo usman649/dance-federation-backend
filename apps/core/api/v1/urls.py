@@ -10,7 +10,6 @@ urlpatterns = [
     path("clubs/", ClubAPIView.as_view(), name="clubs list"),
     path("contact/", ContactMessageAPIView.as_view(), name="contact_message"),
     path("announcements/", AnnouncementAPIView.as_view(), name="announcement"),
-    path("about/", views.AboutUsAPIView.as_view(), name="about"),
     path("management/", views.ManagementAPIView.as_view(), name="management"),
     path("statistics/", views.StatisticsAPIView.as_view(), name="statistics"),
     path("goals/", views.GoalAPIView.as_view(), name="goals"),

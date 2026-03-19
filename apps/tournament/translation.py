@@ -1,10 +1,8 @@
 from modeltranslation.translator import TranslationOptions, translator
 from apps.tournament.models import (
     Tournament,
-    TournamentGroup,
     Category,
     Programm,
-    Round,
     File,
 )
 
@@ -14,13 +12,6 @@ class TournamentTranslationOptions(TranslationOptions):
 
 
 translator.register(Tournament, TournamentTranslationOptions)
-
-
-class TournamentGroupTranslationOptions(TranslationOptions):
-    fields = ("name",)
-
-
-translator.register(TournamentGroup, TournamentGroupTranslationOptions)
 
 
 class CategoryTranslationOptions(TranslationOptions):
@@ -35,13 +26,6 @@ class ProgrammTranslationOptions(TranslationOptions):
 
 
 translator.register(Programm, ProgrammTranslationOptions)
-
-
-class RoundTranslationOptions(TranslationOptions):
-    fields = ("round_name", "dance")
-
-
-translator.register(Round, RoundTranslationOptions)
 
 
 class FileTranslationOptions(TranslationOptions):

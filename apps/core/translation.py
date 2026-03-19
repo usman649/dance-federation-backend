@@ -1,5 +1,5 @@
 from modeltranslation.translator import TranslationOptions, translator
-from apps.core.models import Contact, AboutUs, Management, Club, Goal, Official, City
+from apps.core.models import Contact, Management, Club, Goal, Official, City
 
 
 class ContactTranslationOptions(TranslationOptions):
@@ -7,16 +7,6 @@ class ContactTranslationOptions(TranslationOptions):
 
 
 translator.register(Contact, ContactTranslationOptions)
-
-
-class AboutUsTranslationOptions(TranslationOptions):
-    fields = (
-        "name",
-        "description",
-    )
-
-
-translator.register(AboutUs, AboutUsTranslationOptions)
 
 
 class ManagementTranslationOptions(TranslationOptions):

@@ -42,19 +42,6 @@ class Announcement(CreatedUpdatedAbstractModel):
         ordering = ["-created_at"]
 
 
-class AboutUs(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=255)
-    description = models.TextField(blank=True, null=True)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        ordering = ["-created_at"]
-        verbose_name = "About Us"
-        verbose_name_plural = "About Us"
-
-
 class Management(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=255)
     job_title = models.CharField(max_length=255)

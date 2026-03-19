@@ -1,24 +1,11 @@
 from rest_framework.views import APIView
 from apps.core.api.v1.services.about_us import (
-    AboutUsService,
     ManagementService,
     StatisticsService,
     GoalService,
     DocumentService,
 )
 from apps.core.swagger import auto_schema
-
-
-class AboutUsAPIView(APIView):
-    @auto_schema(
-        services_map={200: AboutUsService},
-        tags=["About Us"],
-        operation_summary="About Us",
-    )
-    def get(self, request, *args, **kwargs):
-        service = AboutUsService(request=request)
-        about_us = service.get_about_us()
-        return about_us
 
 
 class ManagementAPIView(APIView):

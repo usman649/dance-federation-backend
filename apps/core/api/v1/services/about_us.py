@@ -1,8 +1,7 @@
 from rest_framework import status
 
-from apps.core.models import AboutUs, Management
+from apps.core.models import Management
 from apps.core.api.v1.serializers.about_us import (
-    AboutUsSerializer,
     ManagementSerializer,
     GoalSerializer,
     DocumentSerializer,
@@ -13,21 +12,6 @@ from apps.users.models import (
 )
 from apps.core.models import Club, Goal, Document
 from apps.tournament.models import Tournament
-
-
-class AboutUsService(BaseResponse):
-    response_serializer_class = AboutUsSerializer
-
-    def __init__(self, request):
-        self.request = request
-
-    def get_about_us(self, *args, **kwargs):
-        about = AboutUs.objects.first()
-        serializer = AboutUsSerializer(
-            about,
-            context={"request": self.request},
-        ).data
-        return self.get_response(serializer, status=status.HTTP_200_OK)
 
 
 class ManagementService(BaseResponse):
