@@ -30,6 +30,10 @@ class Branch(CreatedUpdatedAbstractModel):
     def __str__(self):
         return self.address
 
+    class Meta:
+        verbose_name = "Branch"
+        verbose_name_plural = "Branches"
+
 
 class Judge(CreatedUpdatedAbstractModel):
     full_name = models.CharField(max_length=50)

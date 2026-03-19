@@ -1,33 +1,8 @@
 from rest_framework.views import APIView
 from apps.core.swagger import auto_schema
 from apps.tournament.api.v1.services.tournaments import (
-    TournamentService,
     TournamentResultService,
 )
-
-
-class TournamentListAPIView(APIView):
-    @auto_schema(
-        services_map={200: TournamentService},
-        tags=["Tournament"],
-        operation_description="Tournament list",
-    )
-    def get(self, request, *args, **kwargs):
-        service = TournamentService(request=request)
-        response = service.get_tournaments()
-        return response
-
-
-class TournamentDetailAPIView(APIView):
-    @auto_schema(
-        services_map={200: TournamentService},
-        tags=["Tournament"],
-        operation_description="Tournament detail",
-    )
-    def get(self, request, *args, **kwargs):
-        service = TournamentService(request=request)
-        response = service.get_tournamnet(id=kwargs.get("id"))
-        return response
 
 
 class TournamentResultAPIView(APIView):
