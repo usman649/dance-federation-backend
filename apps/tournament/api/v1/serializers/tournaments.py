@@ -29,10 +29,6 @@ class TournamentListSerializer(serializers.Serializer):
     name = serializers.CharField()
     date = serializers.DateField()
     city = CitySerializer()
-    groups_count = serializers.SerializerMethodField()
-
-    def get_groups_count(self, obj):
-        return obj.groups.count()
 
 
 class FileSerializer(serializers.ModelSerializer):

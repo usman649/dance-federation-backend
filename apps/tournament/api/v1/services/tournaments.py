@@ -1,9 +1,24 @@
-from apps.tournament.models import File
+from apps.tournament.models import File, Tournament
 from apps.core.services import BaseResponse
 from apps.tournament.api.v1.serializers.tournaments import (
     FileSerializer,
+    TournamentListSerializer,
 )
 from rest_framework import status
+
+
+class TournamentService(BaseResponse):
+    response_serializer_class = TournamentListSerializer
+
+    def __init__(self, request):
+        self.request = request
+
+    def get_tournaments(self):
+        tournaments = Tournament.objects.all()
+        serializer = TournamentListSerializer(
+            tournaments, many=True, context={"request": self.request}
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
 
 
 class TournamentResultService(BaseResponse):
