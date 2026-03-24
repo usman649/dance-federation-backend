@@ -4,7 +4,6 @@ from django.contrib import admin
 from apps.core.models import (
     ContactMessage,
     Contact,
-    Announcement,
     Management,
     Club,
     Goal,
@@ -24,13 +23,6 @@ class ContactMessageAdmin(admin.ModelAdmin):
 @admin.register(Contact)
 class Contact(admin.ModelAdmin):
     list_display = ["id", "email", "phone_number", "address"]
-
-
-@admin.register(Announcement)
-class AnnouncementAdmin(admin.ModelAdmin):
-    list_display = ["id", "link", "is_active"]
-    list_filter = ["is_active"]
-    search_fields = ["id", "link"]
 
 
 @admin.register(Management)

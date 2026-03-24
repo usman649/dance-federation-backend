@@ -14,28 +14,6 @@ class Tournament(CreatedUpdatedAbstractModel):
         return self.name
 
 
-class Category(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=255)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        verbose_name = "Category"
-        verbose_name_plural = "Categories"
-
-
-class Programm(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=255)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        verbose_name = "Program"
-        verbose_name_plural = "Programms"
-
-
 class File(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=150, null=True)
     tournament = models.ForeignKey(
