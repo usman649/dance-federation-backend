@@ -8,12 +8,10 @@ from apps.core.api.v1.views.contact import (
     OfficialAPIView,
     OfficialDetailAPIView,
 )
-from apps.core.api.v1.views.announcements import AnnouncementAPIView
 
 urlpatterns = [
     path("clubs/", ClubAPIView.as_view(), name="clubs list"),
     path("contact/", ContactMessageAPIView.as_view(), name="contact_message"),
-    path("announcements/", AnnouncementAPIView.as_view(), name="announcement"),
     path("management/", views.ManagementAPIView.as_view(), name="management"),
     path(
         "management/<int:pk>/",

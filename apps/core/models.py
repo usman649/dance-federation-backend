@@ -30,18 +30,6 @@ class Contact(CreatedUpdatedAbstractModel):
         return self.address
 
 
-class Announcement(CreatedUpdatedAbstractModel):
-    image = models.ImageField(upload_to="users/tournament")
-    link = models.CharField(max_length=255)
-    is_active = models.BooleanField(default=True)
-
-    def __str__(self):
-        return self.link
-
-    class Meta:
-        ordering = ["-created_at"]
-
-
 class Management(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=255)
     job_title = models.CharField(max_length=255)
@@ -76,7 +64,7 @@ class Club(CreatedUpdatedAbstractModel):
 
 
 class Goal(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=50)
+    name = models.CharField(max_length=1200)
     description = models.TextField(blank=True, null=True)
 
     def __str__(self):
