@@ -140,6 +140,12 @@ class StudentListAPIView(APIView):
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
             ),
+            openapi.Parameter(
+                name="type",
+                in_=openapi.IN_QUERY,
+                description="filter student by student type",
+                type=openapi.TYPE_STRING,
+            ),
         ],
     )
     def get(self, request, *args, **kwargs):
