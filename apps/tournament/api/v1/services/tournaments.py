@@ -41,8 +41,6 @@ class TournamentResultService(BaseResponse):
 
     def get_tournaments_result(self, id):
         file = File.objects.filter(tournament_id=id)
-        if not file:
-            raise ObjectNotFoundException()
         serializer = FileSerializer(
             file, many=True, context={"request": self.request}
         ).data
