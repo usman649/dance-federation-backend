@@ -2,7 +2,7 @@ from rest_framework import status
 
 from apps.core.exceptions import ObjectNotFoundException
 from apps.core.services import BaseResponse
-from apps.users.api.v1.filters.users import StudentDetailFilter
+from apps.users.api.v1.filters.users import JudgeFilter, TeacherFilter, StudentFilter
 from apps.users.api.v1.serializers.users import (
     JudgeSerializer,
     TeacherSerializer,
@@ -12,16 +12,20 @@ from apps.users.models import Judge, Teacher, Student
 
 
 class JudgeService(BaseResponse):
+    response_serializer_class = JudgeSerializer
+
     def __init__(self, request):
         self.request = request
 
     def get_judges_list(self, *args, **kwargs):
-        judges = Judge.objects.all()
+        request = self.request
+        judge = Judge.objects.all()
+        judges = JudgeFilter(request.query_params, queryset=judge).qs
         serializer = JudgeSerializer(
-            judges, many=True, context={"request": self.request}
+            judges, many=True, context={"request": request}
         ).data
         return self.get_paginated_response(
-            serializer, **kwargs, status=status.HTTP_200_OK
+            serializer, request, status=status.HTTP_200_OK
         )
 
     def get_judge_detail(self, pk, *args, **kwargs):
@@ -33,16 +37,20 @@ class JudgeService(BaseResponse):
 
 
 class TeacherService(BaseResponse):
+    response_serializer_class = TeacherSerializer
+
     def __init__(self, request):
         self.request = request
 
     def get_teachers_list(self, *args, **kwargs):
-        teachers = Teacher.objects.all()
+        request = self.request
+        teacher = Teacher.objects.all()
+        teachers = TeacherFilter(request.query_params, queryset=teacher).qs
         serializer = TeacherSerializer(
-            teachers, many=True, context={"request": self.request}
+            teachers, many=True, context={"request": request}
         ).data
         return self.get_paginated_response(
-            serializer, **kwargs, status=status.HTTP_200_OK
+            serializer, request, status=status.HTTP_200_OK
         )
 
     def get_teacher_detail(self, pk):
@@ -54,17 +62,20 @@ class TeacherService(BaseResponse):
 
 
 class StudentService(BaseResponse):
+    response_serializer_class = StudentSerializer
+
     def __init__(self, request):
         self.request = request
 
     def get_students_list(self, *args, **kwargs):
+        request = self.request
         students = Student.objects.all()
-        student = StudentDetailFilter(self.request.query_params, queryset=students).qs
+        student = StudentFilter(self.request.query_params, queryset=students).qs
         serializer = StudentSerializer(
             student, many=True, context={"request": self.request}
         ).data
         return self.get_paginated_response(
-            serializer, **kwargs, status=status.HTTP_200_OK
+            serializer, request, status=status.HTTP_200_OK
         )
 
     def get_student_detail(self, pk, *args, **kwargs):

@@ -1,51 +1,42 @@
 from rest_framework.views import APIView
-from drf_yasg.utils import swagger_auto_schema
-from rest_framework.response import Response
+from apps.core.swagger import auto_schema
 from apps.tournament.api.v1.services.tournaments import (
     TournamentService,
-    TournamentGroupService,
-    RoundService,
+    TournamentResultService,
 )
 
 
 class TournamentListAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: TournamentService},
         tags=["Tournament"],
         operation_description="Tournament list",
     )
     def get(self, request, *args, **kwargs):
         service = TournamentService(request=request)
         response = service.get_tournaments()
-        return Response(response)
+        return response
 
 
 class TournamentDetailAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: TournamentService},
         tags=["Tournament"],
         operation_description="Tournament detail",
     )
     def get(self, request, *args, **kwargs):
         service = TournamentService(request=request)
         response = service.get_tournamnet(id=kwargs.get("id"))
-        return Response(response)
+        return response
 
 
-class TournamentGroupDetailAPIView(APIView):
-    @swagger_auto_schema(
-        tags=["Tournament"], operation_description="Tournament group detail"
-    )
-    def get(self, request, *args, **kwargs):
-        service = TournamentGroupService(request=request)
-        response = service.get_tournamnet_group(id=kwargs.get("id"))
-        return Response(response)
-
-
-class RoundResultAPIView(APIView):
-    @swagger_auto_schema(
+class TournamentResultAPIView(APIView):
+    @auto_schema(
+        services_map={200: TournamentResultService},
         tags=["Tournament"],
-        operation_description="Round result detail",
+        operation_description="Tournament result ",
     )
     def get(self, request, *args, **kwargs):
-        service = RoundService(request=request)
-        response = service.get_round(id=kwargs.get("id"))
-        return Response(response)
+        service = TournamentResultService(request=request)
+        response = service.get_tournaments_result(id=kwargs.get("id"))
+        return response

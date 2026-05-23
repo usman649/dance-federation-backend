@@ -1,6 +1,9 @@
 from rest_framework import serializers
 from apps.users.models import Judge, Teacher, Student, City
 from apps.core.api.v1.serializers.clubs import ClubListSerializer
+from apps.users.models import Judge, Teacher, Student
+from apps.core.models import City
+from apps.core.api.v1.serializers.clubs import ClubSerializer
 
 
 class CityListSerializer(serializers.ModelSerializer):
@@ -23,7 +26,7 @@ class JudgeSerializer(serializers.ModelSerializer):
 
 
 class TeacherSerializer(serializers.ModelSerializer):
-    club = ClubListSerializer(read_only=True)
+    club = ClubSerializer(read_only=True)
 
     class Meta:
         model = Teacher
@@ -32,8 +35,8 @@ class TeacherSerializer(serializers.ModelSerializer):
 
 class StudentSerializer(serializers.ModelSerializer):
     teacher = TeacherSerializer(read_only=True)
-    club = ClubListSerializer(read_only=True)
-    city = CityListSerializer(read_only=True)
+    club = ClubSerializer(read_only=True)
+    city = ClubSerializer(read_only=True)
 
     class Meta:
         model = Student

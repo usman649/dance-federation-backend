@@ -7,8 +7,8 @@ from apps.tournament.models import (
     RoundResult,
     FinalResult,
     JudgePanel,
-    City,
     Programm,
+    File,
 )
 
 
@@ -64,13 +64,14 @@ class JudgePanelAdmin(admin.ModelAdmin):
     search_fields = ("judge", "tournament_group")
 
 
-@admin.register(City)
-class CityAdmin(admin.ModelAdmin):
-    list_display = ("id", "name")
-    search_fields = ("name",)
-
-
 @admin.register(Programm)
 class ProgrammAdmin(admin.ModelAdmin):
     list_display = ("id", "name")
     search_fields = ("name",)
+
+
+@admin.register(File)
+class FileAdmin(admin.ModelAdmin):
+    list_display = ("id", "tournament", "file")
+    list_filter = ("tournament", "file")
+    search_fields = ("tournament", "file")

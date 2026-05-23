@@ -9,6 +9,10 @@ from apps.core.models import (
     Management,
     History,
     Club,
+    Club,
+    Goal,
+    Official,
+    City,
 )
 
 
@@ -56,3 +60,22 @@ class HistoryAdmin(admin.ModelAdmin):
 class ClubAdmin(admin.ModelAdmin):
     list_display = ("id", "name")
     list_filter = ("id", "name")
+
+
+@admin.register(Goal)
+class GoalAdmin(admin.ModelAdmin):
+    list_display = ("id", "name")
+    list_filter = ("id", "name")
+
+
+@admin.register(Official)
+class OfficialAdmin(admin.ModelAdmin):
+    list_display = ("id", "full_name", "phone_number", "email", "job_title")
+    list_filter = ("id", "full_name", "phone_number", "email", "job_title")
+    search_fields = ("id", "full_name", "phone_number", "email", "job_title")
+
+
+@admin.register(City)
+class CityAdmin(admin.ModelAdmin):
+    list_display = ("id", "name")
+    search_fields = ("name",)

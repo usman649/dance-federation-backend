@@ -13,6 +13,10 @@ class ContactMessage(CreatedUpdatedAbstractModel):
     def __str__(self):
         return f"{self.full_name}-{self.email}"
 
+    class Meta:
+        verbose_name = "Contact Message"
+        verbose_name_plural = "Contact Messages"
+
 
 class Contact(CreatedUpdatedAbstractModel):
     address = models.CharField(max_length=123)
@@ -47,6 +51,8 @@ class AboutUs(CreatedUpdatedAbstractModel):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = "About Us"
+        verbose_name_plural = "About Us"
 
 
 class Management(CreatedUpdatedAbstractModel):
@@ -59,12 +65,30 @@ class Management(CreatedUpdatedAbstractModel):
 
     class Meta:
         ordering = ["-created_at"]
+        verbose_name = "Management"
+        verbose_name_plural = "Managements"
 
 
-class History(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=255)
+class Club(CreatedUpdatedAbstractModel):
+    name = models.CharField(max_length=50)
+    address = models.CharField(max_length=255, null=True)
+    image = models.ImageField(upload_to="club/", null=True)
+    phone_number = models.CharField(max_length=14, null=True)
+    instagram = models.CharField(max_length=255, null=True)
+    management = models.ForeignKey(
+        Management,
+        on_delete=models.CASCADE,
+        null=True,
+        related_name="management",
+    )
+
+    def __str__(self):
+        return self.name
+
+
+class Goal(CreatedUpdatedAbstractModel):
+    name = models.CharField(max_length=50)
     description = models.TextField(blank=True, null=True)
-    image = models.ImageField(upload_to="history", blank=True, null=True)
 
     def __str__(self):
         return self.name
@@ -88,3 +112,26 @@ class Club(CreatedUpdatedAbstractModel):
 
     def __str__(self):
         return self.name
+class Official(CreatedUpdatedAbstractModel):
+    full_name = models.CharField(max_length=255)
+    image = models.ImageField(upload_to="officials", blank=True, null=True)
+    phone_number = models.CharField(max_length=14, blank=True, null=True)
+    email = models.EmailField()
+    job_title = models.CharField(max_length=255, blank=True, null=True)
+
+    def __str__(self):
+        return self.full_name
+
+    class Meta:
+        ordering = ["-created_at"]
+
+
+class City(CreatedUpdatedAbstractModel):
+    name = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.name
+
+    class Meta:
+        verbose_name = "City"
+        verbose_name_plural = "Cities"

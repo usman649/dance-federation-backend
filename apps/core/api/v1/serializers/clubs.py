@@ -6,6 +6,9 @@ from apps.core.api.v1.serializers.about_us import ManagementSerializer
 class ClubListSerializer(serializers.ModelSerializer):
     management = ManagementSerializer(read_only=True)
 
+class ClubSerializer(serializers.ModelSerializer):
+    management = ManagementSerializer(read_only=True)
+
     class Meta:
         model = Club
         fields = (

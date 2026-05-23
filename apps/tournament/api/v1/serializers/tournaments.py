@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from apps.tournament.models import FinalResult, JudgePanel, RoundResult
+from apps.tournament.models import FinalResult, JudgePanel, RoundResult, File
 
 
 class CitySerializer(serializers.Serializer):
@@ -167,3 +167,13 @@ class RoundDetailSerializer(serializers.Serializer):
     def get_dancers(self, obj):
         results = RoundResult.objects.filter(round=obj).select_related("dancer")
         return RoundResultSerializer(results, many=True).data
+
+
+class FileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = File
+        fields = [
+            "id",
+            "tournament",
+            "file",
+        ]

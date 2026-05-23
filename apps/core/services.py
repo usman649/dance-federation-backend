@@ -3,9 +3,10 @@ from rest_framework.response import Response
 
 
 class BaseResponse:
-    def get_paginated_response(self, data, **kwargs):
-        page = kwargs.pop("page", 1)
-        size = kwargs.pop("size", 10)
+    def get_paginated_response(self, data, request, **kwargs):
+        param = request.query_params.dict()
+        page = param.get("page", 1)
+        size = param.get("size", 10)
 
         paginator = Paginator(data, size)
         page_obj = paginator.get_page(page)
@@ -19,7 +20,4 @@ class BaseResponse:
         return Response(result)
 
     def get_response(self, data, **kwargs):
-        result = {
-            "result": data,
-        }
-        return Response(result)
+        return Response(data)

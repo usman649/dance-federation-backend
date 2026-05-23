@@ -48,11 +48,16 @@ INSTALLED_APPS = [
     "drf_yasg",
     "rest_framework",
     "django_filters",
+    "corsheaders",
+    "ckeditor",
+    "modeltranslation",
 ]
 
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "corsheaders.middleware.CorsMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
     "django.contrib.auth.middleware.AuthenticationMiddleware",
@@ -80,7 +85,9 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-
+CORS_ALLOW_ALL_ORIGINS = True
+CORS_ALLOW_CREDENTIALS = True
+CORS_ALLOW_HEADERS = ["x-api-key", "content-type", "Authorization"]
 # Database
 # https://docs.djangoproject.com/en/5.0/ref/settings/#databases
 
@@ -118,9 +125,22 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.0/topics/i18n/
 
-LANGUAGE_CODE = "en-us"
+LANGUAGE_CODE = "ru-ru"
 
-TIME_ZONE = "UTC"
+
+def get_text(x):
+    return x
+
+
+LANGUAGES = {
+    "ru": get_text("Russian"),
+    "en": get_text("English"),
+}
+
+MODELTRANSLATION_DEFAULT_LANGUAGE = "ru"
+MODELTRANSLATION_LANGUAGES = ("en", "ru")
+
+TIME_ZONE = "Asia/Tashkent"
 
 USE_I18N = True
 

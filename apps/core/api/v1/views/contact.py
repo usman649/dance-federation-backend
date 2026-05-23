@@ -1,13 +1,12 @@
-from rest_framework import status
-from rest_framework.response import Response
 from rest_framework.views import APIView
-from drf_yasg.utils import swagger_auto_schema
 from apps.core.api.v1.serializers.contact import ContactMessageSerializer
-from apps.core.api.v1.services.contact import ContactMessageService
+from apps.core.api.v1.services.contact import ContactMessageService, OfficialService
+from apps.core.swagger import auto_schema
 
 
 class ContactMessageAPIView(APIView):
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: ContactMessageService},
         tags=["Contact"],
         operation_description="Contact message",
         request_body=ContactMessageSerializer,
@@ -15,13 +14,26 @@ class ContactMessageAPIView(APIView):
     def post(self, request, *args, **kwargs):
         service = ContactMessageService(request=request)
         message = service.create_message()
-        return Response(message, status=status.HTTP_201_CREATED)
+        return message
 
-    @swagger_auto_schema(
+    @auto_schema(
+        services_map={200: ContactMessageService},
         tags=["Contact"],
         operation_description="Contact",
     )
     def get(self, request, *args, **kwargs):
         service = ContactMessageService(request=request)
         message = service.get_contact()
-        return Response(message, status=status.HTTP_201_CREATED)
+        return message
+
+
+class OfficialAPIView(APIView):
+    @auto_schema(
+        services_map={200: OfficialService},
+        tags=["Contact"],
+        operation_description="Official list",
+    )
+    def get(self, request, *args, **kwargs):
+        service = OfficialService(request=request)
+        message = service.get_officials()
+        return message
