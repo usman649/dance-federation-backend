@@ -1,32 +1,19 @@
 from rest_framework import status
 
-from apps.core.models import AboutUs, Management
+from apps.core.models import Management
 from apps.core.api.v1.serializers.about_us import (
-    AboutUsSerializer,
     ManagementSerializer,
     GoalSerializer,
+    DocumentSerializer,
+    ManagementDetailSerializer,
 )
 from apps.core.services import BaseResponse
 from apps.users.models import (
     Student,
 )
-from apps.core.models import Club, Goal
+from apps.core.models import Club, Goal, Document
 from apps.tournament.models import Tournament
-
-
-class AboutUsService(BaseResponse):
-    response_serializer_class = AboutUsSerializer
-
-    def __init__(self, request):
-        self.request = request
-
-    def get_about_us(self, *args, **kwargs):
-        about = AboutUs.objects.first()
-        serializer = AboutUsSerializer(
-            about,
-            context={"request": self.request},
-        ).data
-        return self.get_response(serializer, status=status.HTTP_200_OK)
+from apps.core.exceptions import ObjectNotFoundException
 
 
 class ManagementService(BaseResponse):
@@ -41,6 +28,15 @@ class ManagementService(BaseResponse):
             management,
             context={"request": self.request},
             many=True,
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
+
+    def get_management_detail(self, pk, *args, **kwargs):
+        management = Management.objects.filter(id=pk).first()
+        if not management:
+            raise ObjectNotFoundException()
+        serializer = ManagementDetailSerializer(
+            management, context={"request": self.request}
         ).data
         return self.get_response(serializer, status=status.HTTP_200_OK)
 
@@ -67,5 +63,19 @@ class GoalService(BaseResponse):
         goals = Goal.objects.all()
         serializer = GoalSerializer(
             goals, many=True, context={"request": self.request}
+        ).data
+        return self.get_response(serializer, status=status.HTTP_200_OK)
+
+
+class DocumentService(BaseResponse):
+    response_serializer_class = DocumentSerializer
+
+    def __init__(self, request):
+        self.request = request
+
+    def get_documents(self, *args, **kwargs):
+        documents = Document.objects.all()
+        serializer = DocumentSerializer(
+            documents, many=True, context={"request": self.request}
         ).data
         return self.get_response(serializer, status=status.HTTP_200_OK)

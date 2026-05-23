@@ -8,6 +8,18 @@ from apps.users.api.v1.services.users import (
 )
 
 
+class JudgeAgeListAPIView(APIView):
+    @auto_schema(
+        services_map={200: JudgeService},
+        tags=["Users"],
+        operation_description="Judge age",
+    )
+    def get(self, request, *args, **kwargs):
+        service = JudgeService(request=request)
+        judges = service.get_jadges_age()
+        return judges
+
+
 class JudgeListAPIView(APIView):
     @auto_schema(
         services_map={200: JudgeService},
@@ -45,6 +57,18 @@ class JudgeDetailAPIView(APIView):
         service = JudgeService(request=request)
         judge = service.get_judge_detail(pk=pk)
         return judge
+
+
+class TeacherAgeListAPIView(APIView):
+    @auto_schema(
+        services_map={200: JudgeService},
+        tags=["Users"],
+        operation_description="Judge age",
+    )
+    def get(self, request, *args, **kwargs):
+        service = TeacherService(request=request)
+        teachers = service.get_teachers_age()
+        return teachers
 
 
 class TeacherListAPIView(APIView):
@@ -86,6 +110,18 @@ class TeacherDetailAPIView(APIView):
         return teacher
 
 
+class StudentAgeListAPIView(APIView):
+    @auto_schema(
+        services_map={200: JudgeService},
+        tags=["Users"],
+        operation_description="Judge age",
+    )
+    def get(self, request, *args, **kwargs):
+        service = StudentService(request=request)
+        students = service.get_students_age()
+        return students
+
+
 class StudentListAPIView(APIView):
     @auto_schema(
         services_map={200: StudentService},
@@ -103,6 +139,12 @@ class StudentListAPIView(APIView):
                 in_=openapi.IN_QUERY,
                 description="filter student by student id",
                 type=openapi.TYPE_INTEGER,
+            ),
+            openapi.Parameter(
+                name="type",
+                in_=openapi.IN_QUERY,
+                description="filter student by student type",
+                type=openapi.TYPE_STRING,
             ),
         ],
     )

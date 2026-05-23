@@ -8,11 +8,6 @@ urlpatterns = [
         name="tournament-list",
     ),
     path(
-        "<int:id>/",
-        views.TournamentDetailAPIView.as_view(),
-        name="tournament-detail",
-    ),
-    path(
         "<int:id>/result/",
         views.TournamentResultAPIView.as_view(),
     ),

@@ -3,8 +3,6 @@ from apps.users.models import (
     Judge,
     Teacher,
     Student,
-    Branch,
-    SocialMedia,
     Class,
 )
 
@@ -26,18 +24,6 @@ class StudentAdmin(admin.ModelAdmin):
     list_display = ["id", "full_name", "city"]
     search_fields = ["id", "full_name"]
     list_filter = ["city", "club"]
-
-
-@admin.register(Branch)
-class BranchAdmin(admin.ModelAdmin):
-    list_display = ["address", "phone_number"]
-    search_fields = ["address", "phone_number"]
-
-
-@admin.register(SocialMedia)
-class SocialMediaAdmin(admin.ModelAdmin):
-    list_display = ["name"]
-    search_fields = ["name"]
 
 
 @admin.register(Class)

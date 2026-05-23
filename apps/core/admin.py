@@ -4,13 +4,12 @@ from django.contrib import admin
 from apps.core.models import (
     ContactMessage,
     Contact,
-    Announcement,
-    AboutUs,
     Management,
     Club,
     Goal,
     Official,
     City,
+    Document,
 )
 
 
@@ -24,20 +23,6 @@ class ContactMessageAdmin(admin.ModelAdmin):
 @admin.register(Contact)
 class Contact(admin.ModelAdmin):
     list_display = ["id", "email", "phone_number", "address"]
-
-
-@admin.register(Announcement)
-class AnnouncementAdmin(admin.ModelAdmin):
-    list_display = ["id", "link", "is_active"]
-    list_filter = ["is_active"]
-    search_fields = ["id", "link"]
-
-
-@admin.register(AboutUs)
-class AboutUsAdmin(admin.ModelAdmin):
-    list_display = ("id", "name", "description")
-    list_filter = ("id", "name", "description")
-    search_fields = ("id", "name", "description")
 
 
 @admin.register(Management)
@@ -70,3 +55,9 @@ class OfficialAdmin(admin.ModelAdmin):
 class CityAdmin(admin.ModelAdmin):
     list_display = ("id", "name")
     search_fields = ("name",)
+
+
+@admin.register(Document)
+class DocumentAdmin(admin.ModelAdmin):
+    list_display = ("id", "charter", "regulations", "minutes")
+    search_fields = ("id", "charter", "regulations", "minutes")

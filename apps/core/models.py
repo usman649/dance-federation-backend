@@ -30,35 +30,12 @@ class Contact(CreatedUpdatedAbstractModel):
         return self.address
 
 
-class Announcement(CreatedUpdatedAbstractModel):
-    image = models.ImageField(upload_to="users/tournament")
-    link = models.CharField(max_length=255)
-    is_active = models.BooleanField(default=True)
-
-    def __str__(self):
-        return self.link
-
-    class Meta:
-        ordering = ["-created_at"]
-
-
-class AboutUs(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=255)
-    description = models.TextField(blank=True, null=True)
-
-    def __str__(self):
-        return self.name
-
-    class Meta:
-        ordering = ["-created_at"]
-        verbose_name = "About Us"
-        verbose_name_plural = "About Us"
-
-
 class Management(CreatedUpdatedAbstractModel):
     name = models.CharField(max_length=255)
     job_title = models.CharField(max_length=255)
     image = models.ImageField(upload_to="management", blank=True, null=True)
+    phone_number = models.CharField(max_length=14, blank=True, null=True)
+    email = models.EmailField(null=True)
 
     def __str__(self):
         return self.name
@@ -87,7 +64,7 @@ class Club(CreatedUpdatedAbstractModel):
 
 
 class Goal(CreatedUpdatedAbstractModel):
-    name = models.CharField(max_length=50)
+    name = models.CharField(max_length=1200)
     description = models.TextField(blank=True, null=True)
 
     def __str__(self):
@@ -120,3 +97,12 @@ class City(CreatedUpdatedAbstractModel):
     class Meta:
         verbose_name = "City"
         verbose_name_plural = "Cities"
+
+
+class Document(CreatedUpdatedAbstractModel):
+    charter = models.FileField(upload_to="documents/", null=True)
+    regulations = models.FileField(upload_to="documents/", null=True)
+    minutes = models.FileField(upload_to="documents/", null=True)
+
+    class Meta:
+        ordering = ["-created_at"]
