@@ -1,4 +1,6 @@
 from rest_framework import serializers
+from apps.users.models import Judge, Teacher, Student, City
+from apps.core.api.v1.serializers.clubs import ClubListSerializer
 from apps.users.models import Judge, Teacher, Student
 from apps.core.models import City
 from apps.core.api.v1.serializers.clubs import ClubSerializer

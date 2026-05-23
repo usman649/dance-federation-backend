@@ -1,3 +1,4 @@
+from apps.core.models import AboutUs, Management, History, Club
 from rest_framework import status
 
 from apps.core.models import AboutUs, Management

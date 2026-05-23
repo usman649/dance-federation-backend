@@ -1,4 +1,8 @@
 from apps.core.models import Club
+from apps.core.api.v1.serializers.clubs import ClubListSerializer
+
+
+class ClubListService:
 from apps.core.api.v1.serializers.clubs import ClubSerializer
 from apps.core.services import BaseResponse
 from rest_framework import status
@@ -13,6 +17,10 @@ class ClubService(BaseResponse):
     def get_clubs(self, *args, **kwargs):
         request = self.request
         clubs = Club.objects.all()
+        serializer = ClubListSerializer(
+            clubs, many=True, context={"request": self.request}
+        )
+        return serializer.data
         serializer = ClubSerializer(
             clubs, many=True, context={"request": self.request}
         ).data
